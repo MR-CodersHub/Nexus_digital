@@ -3516,13 +3516,16 @@ table {
         box-shadow: -15px 0 50px rgba(0, 0, 0, 0.08) !important;
     }
     
-    html[data-theme="light"] .nav-links li a {
+    html[data-theme="light"] .nav-links li a,
+    html[data-theme="light"] .header:not(.sticky) .nav-links li a {
         color: #0f172a !important;
         border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
     }
     
     html[data-theme="light"] .nav-links li a:hover, 
-    html[data-theme="light"] .nav-links li a.active {
+    html[data-theme="light"] .nav-links li a.active,
+    html[data-theme="light"] .header:not(.sticky) .nav-links li a:hover,
+    html[data-theme="light"] .header:not(.sticky) .nav-links li a.active {
         color: #2563eb !important;
         background: rgba(37, 99, 235, 0.06) !important;
         border-color: rgba(37, 99, 235, 0.15) !important;
