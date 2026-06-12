@@ -3006,10 +3006,10 @@ html[data-theme="light"] .pricing-card.featured .pricing-features li.disabled i 
 }
 
 /* ── Hero: keep text light in both themes (dark overlay always present) ── */
-html[data-theme="light"] .hero-content h1 {
+html[data-theme="light"] .hero .hero-content h1 {
     color: #e2e8f0 !important;
 }
-html[data-theme="light"] .hero-content p {
+html[data-theme="light"] .hero .hero-content p {
     color: #cbd5e1 !important;
 }
 html[data-theme="light"] .hero .badge {
