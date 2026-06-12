@@ -23,7 +23,7 @@
       [data-theme="light"] .blog-card {
           background: #ffffff !important;
           border: 1px solid #e2e8f0 !important;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.04) !important;
+          box-shadow: 0 6px 16px rgba(0,0,0,0.02) !important;
       }
       [data-theme="light"] .blog-content { background: #ffffff !important; }
       [data-theme="light"] .blog-content h3 a { color: #0f172a !important; }
@@ -45,11 +45,15 @@
       }
       [data-theme="light"] .cta-strip form input { color: #0f172a !important; }
     </style>
-    <!-- Theme Switcher Flicker Fix -->
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function() {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
 </head>
@@ -103,14 +107,14 @@
                     <div class="profile-dropdown-menu" id="profileDropdown">
                         <!-- Premium Dual-Button Section -->
                         <div class="dropdown-auth-section">
-                            <a href="login.html" class="auth-btn login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
-                            <a href="signup.html" class="auth-btn signup-btn"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+                            <a href="login.html" class="auth-btn login-btn">Login</a>
+                            <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
                         </div>
-                        
+
                         <!-- Dashboard Menu Items -->
                         <div class="dropdown-menu-divider"></div>
-                        <a href="user-dashboard.html" class="dropdown-item"><i class="fa-solid fa-chart-line"></i> User Dashboard</a>
-                        <a href="admin-dashboard.html" class="dropdown-item"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a>
+                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
+                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
                     </div>
                 </div>
 

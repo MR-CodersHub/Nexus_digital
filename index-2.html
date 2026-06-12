@@ -13,11 +13,15 @@
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
-    <!-- Theme Switcher Flicker Fix -->
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function() {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
     
@@ -1268,7 +1272,153 @@
                 font-size: 0.78rem !important;
             }
         }
+
+        /* ═══════════════════════════════════════════════════════════
+           LIGHT MODE CONTRAST FIXES – Hero Dashboard & Next-Gen Analytics
+           ═══════════════════════════════════════════════════════════ */
+
+        /* ── Hero: Dashboard Mockup wrapper ── */
+        [data-theme="light"] .dashboard-mockup {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+        }
+
+        [data-theme="light"] .mockup-header {
+            background: #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        [data-theme="light"] .mockup-title {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        /* Terminal: preserve dark aesthetic in light mode for legibility */
+        [data-theme="light"] .terminal-stream {
+            background: #0f172a;
+            border: 1px solid #1e293b;
+            color: #4ade80;
+        }
+
+        [data-theme="light"] .terminal-stream::before {
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent);
+        }
+
+        /* Projected chart section */
+        [data-theme="light"] .projected-chart-wrapper {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        [data-theme="light"] .projected-chart-header h4 {
+            color: #0f172a;
+        }
+
+        [data-theme="light"] .chart-legend {
+            background: rgba(37, 99, 235, 0.08);
+            border-color: rgba(37, 99, 235, 0.2);
+            color: #2563eb;
+        }
+
+        [data-theme="light"] .chart-bars-container {
+            border-bottom-color: #e2e8f0;
+        }
+
+        [data-theme="light"] .bar-fill {
+            background: rgba(0, 0, 0, 0.04);
+        }
+
+        [data-theme="light"] .bar-label {
+            color: #475569;
+            font-weight: 600;
+        }
+
+        /* Hero stat badge cards */
+        [data-theme="light"] .stat-badge-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        [data-theme="light"] .stat-badge-card:hover {
+            background: #f1f5f9;
+            border-color: #7c3aed;
+        }
+
+        [data-theme="light"] .stat-badge-card span:first-child {
+            color: #475569;
+            font-weight: 600;
+        }
+
+        /* ── Next-Gen Analytics Section ── */
+        /* #27c93f = ~2.5:1 on white (fails WCAG AA)
+           #15803d = ~5.1:1 on white (passes WCAG AA) */
+
+        [data-theme="light"] .status-pill {
+            background: rgba(21, 128, 61, 0.08);
+            border-color: rgba(21, 128, 61, 0.25);
+            color: #15803d;
+            font-weight: 700;
+        }
+
+        [data-theme="light"] .status-dot {
+            background: #15803d;
+            box-shadow: 0 0 6px rgba(21, 128, 61, 0.5);
+        }
+
+        [data-theme="light"] .live-ping-val {
+            color: #15803d;
+            font-weight: 800;
+        }
+
+        /* Ops dashboard container */
+        [data-theme="light"] .ops-dashboard {
+            background: #ffffff;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        [data-theme="light"] .ops-status-bar {
+            border-bottom-color: #e2e8f0;
+        }
+
+        /* Metric dial boxes */
+        [data-theme="light"] .metric-dial-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        [data-theme="light"] .metric-dial-box h5 {
+            color: #475569;
+            font-weight: 600;
+        }
+
+        [data-theme="light"] .dial-percentage {
+            color: #0f172a;
+            font-weight: 800;
+        }
+
+        [data-theme="light"] .dial-track-circle {
+            border-color: #e2e8f0;
+        }
+
+        /* Live traffic wave card */
+        [data-theme="light"] .live-wave-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        [data-theme="light"] .live-wave-title {
+            color: #475569;
+            font-weight: 600;
+        }
+
+        [data-theme="light"] .live-wave-title i {
+            color: #2563eb;
+        }
+
     </style>
+
 </head>
 
 <body class="dark-theme">

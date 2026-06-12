@@ -4,6 +4,32 @@
 
 'use strict';
 
+// Early direction apply to prevent layout flicker
+(function () {
+    try {
+        const savedDir = localStorage.getItem('ndDir') || 'ltr';
+        document.documentElement.setAttribute('dir', savedDir);
+    } catch (e) {}
+})();
+
+// Safe localStorage wrappers to prevent exceptions when blocked
+function safeGet(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch (e) {
+        return null;
+    }
+}
+
+function safeSet(key, value) {
+    try {
+        localStorage.setItem(key, value);
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
 /* ── 1. Detect active nav page ── */
 function setActiveNavPage() {
     const path = window.location.pathname.split('/').pop() || 'index.html';
@@ -89,7 +115,21 @@ function initHamburger() {
     document.querySelectorAll('.mobile-nav-cta').forEach(b => b.addEventListener('click', closeNav));
 }
 
-/* ── 4. Dark / Light Mode ── */
+/* ── 4. Force fresh CSS on startup ── */
+function refreshSharedStylesheets() {
+    const version = Date.now();
+    document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
+        const href = link.getAttribute('href');
+        if (!href) return;
+        if (href.includes('css/style.css') || href.includes('css/components.css')) {
+            const url = new URL(href, window.location.href);
+            url.searchParams.set('v', String(version));
+            link.href = url.toString();
+        }
+    });
+}
+/* ── 5. Dark / Light Mode ── */
+
 function initTheme() {
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
@@ -105,7 +145,7 @@ function initTheme() {
         </div>
     `;
 
-    const saved = localStorage.getItem('ndTheme') || 'dark';
+    const saved = safeGet('ndTheme') || 'dark';
     document.documentElement.setAttribute('data-theme', saved);
 
     btn.addEventListener('click', () => {
@@ -113,7 +153,7 @@ function initTheme() {
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
 
         document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('ndTheme', newTheme);
+        safeSet('ndTheme', newTheme);
 
         window.dispatchEvent(new Event('themechange'));
     });
@@ -341,9 +381,36 @@ function initProfileDropdown() {
     const dropdownMenu = document.getElementById('profileDropdown');
     if (!toggleBtn || !dropdownMenu) return;
 
+    const updateMenuPosition = () => {
+        if (!dropdownMenu.classList.contains('active')) return;
+
+        const rect = toggleBtn.getBoundingClientRect();
+        const menuWidth = Math.min(dropdownMenu.offsetWidth || 280, window.innerWidth - 24);
+        const availableHeight = window.innerHeight - 24;
+        const isRtl = document.documentElement.dir === 'rtl' || document.documentElement.getAttribute('dir') === 'rtl';
+        const left = isRtl
+            ? Math.max(12, Math.min(rect.left, window.innerWidth - menuWidth - 12))
+            : Math.max(12, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - 12));
+        const top = Math.max(12, Math.min(rect.bottom + 10, availableHeight - (dropdownMenu.offsetHeight || 0) - 12));
+
+        dropdownMenu.style.position = 'fixed';
+        dropdownMenu.style.top = `${top}px`;
+        dropdownMenu.style.left = `${left}px`;
+        dropdownMenu.style.right = 'auto';
+        dropdownMenu.style.maxWidth = `${Math.min(320, window.innerWidth - 24)}px`;
+    };
+
     toggleBtn.addEventListener('click', (e) => {
         e.stopPropagation();
-        dropdownMenu.classList.toggle('active');
+        const willOpen = !dropdownMenu.classList.contains('active');
+
+        dropdownMenu.classList.toggle('active', willOpen);
+
+        if (willOpen) {
+            requestAnimationFrame(() => {
+                updateMenuPosition();
+            });
+        }
     });
 
     document.addEventListener('click', (e) => {
@@ -351,6 +418,18 @@ function initProfileDropdown() {
             dropdownMenu.classList.remove('active');
         }
     });
+
+    window.addEventListener('resize', () => {
+        if (dropdownMenu.classList.contains('active')) {
+            updateMenuPosition();
+        }
+    });
+
+    window.addEventListener('scroll', () => {
+        if (dropdownMenu.classList.contains('active')) {
+            updateMenuPosition();
+        }
+    }, true);
 
     // Close on escape key
     document.addEventListener('keydown', (e) => {
@@ -360,15 +439,274 @@ function initProfileDropdown() {
     });
 }
 
+/* ── 4.8. Layout Direction (LTR / RTL) ── */
+function initDirection() {
+    const savedDir = safeGet('ndDir') || 'ltr';
+    document.documentElement.setAttribute('dir', savedDir);
+    
+    const updateRtlButtons = (dir) => {
+        document.querySelectorAll('.rtl-toggle-btn').forEach(btn => {
+            const badge = btn.querySelector('.rtl-badge');
+            if (badge) {
+                badge.textContent = dir === 'rtl' ? 'RTL' : 'LTR';
+            } else {
+                btn.textContent = dir === 'rtl' ? 'RTL' : 'LTR';
+            }
+            if (dir === 'rtl') {
+                btn.classList.add('rtl-active');
+            } else {
+                btn.classList.remove('rtl-active');
+            }
+        });
+    };
+
+    // 1. Inject into standard headers
+    const headerActions = document.querySelector('.header-actions');
+    if (headerActions && !document.getElementById('rtl-toggle')) {
+        const rtlBtn = document.createElement('button');
+        rtlBtn.id = 'rtl-toggle';
+        rtlBtn.className = 'theme-btn rtl-toggle-btn';
+        rtlBtn.setAttribute('aria-label', 'Toggle Layout Direction');
+        rtlBtn.innerHTML = `
+            <i class="fa-solid fa-language"></i>
+            <span class="rtl-badge" style="font-size:0.65rem; font-weight:700; margin-left:4px; text-transform:uppercase;">LTR</span>
+        `;
+        headerActions.insertBefore(rtlBtn, headerActions.firstChild);
+    }
+
+    // 2. Inject into dashboard headers
+    const dashThemeToggle = document.getElementById('dash-theme-toggle');
+    if (dashThemeToggle && !document.getElementById('rtl-toggle-dash')) {
+        const parent = dashThemeToggle.parentElement;
+        const rtlBtn = document.createElement('button');
+        rtlBtn.id = 'rtl-toggle-dash';
+        rtlBtn.className = 'btn btn-outline rtl-toggle-btn';
+        rtlBtn.style.cssText = 'width:42px; height:42px; padding:0; border-radius:12px; display:flex; justify-content:center; align-items:center; font-size:0.75rem; font-weight:700; color:var(--text-main); cursor:pointer; text-transform:uppercase;';
+        rtlBtn.innerHTML = savedDir === 'rtl' ? 'RTL' : 'LTR';
+        parent.insertBefore(rtlBtn, dashThemeToggle);
+    } 
+    // 3. Inject next to profile menu on independent dashboards
+    else if (!document.getElementById('rtl-toggle') && !document.getElementById('rtl-toggle-dash')) {
+        const profileWrapper = document.querySelector('.profile-dropdown-wrapper');
+        if (profileWrapper) {
+            const parent = profileWrapper.parentElement;
+            const rtlBtn = document.createElement('button');
+            rtlBtn.id = 'rtl-toggle-dash';
+            rtlBtn.className = 'btn btn-outline rtl-toggle-btn';
+            rtlBtn.style.cssText = 'width:42px; height:42px; padding:0; border-radius:12px; display:flex; justify-content:center; align-items:center; font-size:0.75rem; font-weight:700; color:var(--text-main); cursor:pointer; text-transform:uppercase;';
+            rtlBtn.innerHTML = savedDir === 'rtl' ? 'RTL' : 'LTR';
+            parent.insertBefore(rtlBtn, profileWrapper);
+        }
+    }
+
+    // 4. Inject floating controls capsule on auth split screens
+    const authContainer = document.querySelector('.auth-container');
+    if (authContainer && !document.getElementById('rtl-toggle-auth')) {
+        const controls = document.createElement('div');
+        controls.className = 'auth-floating-controls';
+        controls.style.cssText = 'position:absolute; top:24px; right:24px; display:flex; gap:10px; z-index:1000;';
+        
+        const themeBtn = document.createElement('button');
+        themeBtn.id = 'auth-theme-toggle';
+        themeBtn.className = 'theme-btn';
+        themeBtn.setAttribute('aria-label', 'Toggle Theme');
+        themeBtn.style.cssText = 'width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer;';
+        const curTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        themeBtn.innerHTML = curTheme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        
+        const rtlBtn = document.createElement('button');
+        rtlBtn.id = 'rtl-toggle-auth';
+        rtlBtn.className = 'theme-btn rtl-toggle-btn';
+        rtlBtn.setAttribute('aria-label', 'Toggle Layout Direction');
+        rtlBtn.style.cssText = 'width:auto; padding:0 10px; border-radius:18px; display:inline-flex; align-items:center; justify-content:center; gap:4px; height:36px; cursor:pointer;';
+        rtlBtn.innerHTML = `
+            <i class="fa-solid fa-language"></i>
+            <span class="rtl-badge" style="font-size:0.65rem; font-weight:700; text-transform:uppercase;">${savedDir === 'rtl' ? 'RTL' : 'LTR'}</span>
+        `;
+        
+        controls.appendChild(rtlBtn);
+        controls.appendChild(themeBtn);
+        authContainer.appendChild(controls);
+        
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            safeSet('ndTheme', newTheme);
+            themeBtn.innerHTML = newTheme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        });
+    }
+
+    updateRtlButtons(savedDir);
+
+    // Click handler with event delegation
+    document.addEventListener('click', (e) => {
+        const toggleBtn = e.target.closest('.rtl-toggle-btn');
+        if (!toggleBtn) return;
+
+        e.preventDefault();
+        const currentDir = document.documentElement.getAttribute('dir') || 'ltr';
+        const newDir = currentDir === 'ltr' ? 'rtl' : 'ltr';
+
+        document.documentElement.setAttribute('dir', newDir);
+        safeSet('ndDir', newDir);
+        updateRtlButtons(newDir);
+
+        window.dispatchEvent(new Event('dirchange'));
+    });
+}
+
+/* ── 4.9. Mobile Hamburger Account Section Injection ── */
+function initMobileAccountSection() {
+    const nav = document.getElementById('nav') || document.querySelector('.nav');
+    if (!nav) return;
+    if (nav.querySelector('.mobile-account-section')) return;
+
+    const accountSection = document.createElement('div');
+    accountSection.className = 'mobile-account-section';
+    accountSection.innerHTML = `
+        <h4 class="mobile-account-title">Account</h4>
+        <div class="mobile-account-links">
+            <a href="login.html" class="dropdown-item"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
+            <a href="signup.html" class="dropdown-item"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+            <div class="dropdown-menu-divider" style="margin: 8px 0; height: 1px; background: rgba(255,255,255,0.08);"></div>
+            <a href="user-dashboard.html" class="dropdown-item"><i class="fa-solid fa-gauge"></i> User Dashboard</a>
+            <a href="admin-dashboard.html" class="dropdown-item"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a>
+            <a href="settings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i> Account Settings</a>
+            <a href="login.html" class="dropdown-item" style="color: #ef4444;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+        </div>
+    `;
+    nav.appendChild(accountSection);
+
+    // Close mobile nav when clicking any link inside the mobile account section
+    accountSection.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            const hamburger = document.getElementById('hamburger') || document.querySelector('.hamburger');
+            if (hamburger && hamburger.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                nav.classList.remove('active');
+                const overlay = document.getElementById('nav-overlay');
+                if (overlay) {
+                    overlay.style.opacity = '0';
+                    setTimeout(() => overlay.style.display = 'none', 300);
+                }
+                document.body.style.overflow = '';
+            }
+        });
+    });
+}
+
+/* ── 4.9.5. Auth Toast Notification Manager ── */
+function showAuthToast(message, type = 'success') {
+    let container = document.getElementById('auth-toast-container');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'auth-toast-container';
+        document.body.appendChild(container);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = `auth-toast ${type}`;
+
+    const title = type.charAt(0).toUpperCase() + type.slice(1);
+    const iconClass = type === 'success' ? 'fa-circle-check' : (type === 'error' ? 'fa-circle-exclamation' : 'fa-circle-info');
+
+    toast.innerHTML = `
+        <div class="auth-toast-icon">
+            <i class="fa-solid ${iconClass}"></i>
+        </div>
+        <div class="auth-toast-content">
+            <h4 class="auth-toast-title">${title}</h4>
+            <p class="auth-toast-message">${message}</p>
+        </div>
+        <button class="auth-toast-close" aria-label="Close Notification">&times;</button>
+    `;
+
+    container.appendChild(toast);
+
+    // Force reflow and show
+    toast.offsetHeight;
+    toast.classList.add('show');
+
+    const closeBtn = toast.querySelector('.auth-toast-close');
+    closeBtn.addEventListener('click', () => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+    });
+
+    setTimeout(() => {
+        if (toast.parentNode) {
+            toast.classList.remove('show');
+            setTimeout(() => toast.remove(), 400);
+        }
+    }, 4000);
+}
+
+/* ── 4.9.6. Password Visibility Toggle ── */
+function initPasswordVisibility() {
+    const toggles = document.querySelectorAll('.password-toggle');
+    toggles.forEach(toggle => {
+        const wrapper = toggle.closest('.auth-input-wrapper');
+        const input = wrapper ? wrapper.querySelector('input') : null;
+        if (!input) return;
+
+        toggle.addEventListener('click', () => {
+            const isPassword = input.getAttribute('type') === 'password';
+            input.setAttribute('type', isPassword ? 'text' : 'password');
+            
+            if (isPassword) {
+                toggle.classList.remove('fa-eye');
+                toggle.classList.add('fa-eye-slash');
+            } else {
+                toggle.classList.remove('fa-eye-slash');
+                toggle.classList.add('fa-eye');
+            }
+        });
+    });
+}
+
+/* ── 4.9.7. Forgot Password Link Verification ── */
+function initForgotPassword() {
+    const link = document.getElementById('forgot-password-link');
+    if (!link) return;
+
+    link.addEventListener('click', (e) => {
+        e.preventDefault();
+        
+        const emailInput = document.getElementById('email');
+        if (!emailInput) return;
+
+        const email = emailInput.value.trim();
+        
+        if (!email) {
+            showAuthToast('Please enter your work email to reset your password.', 'error');
+            emailInput.focus();
+            return;
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showAuthToast('Please enter a valid work email address.', 'error');
+            emailInput.focus();
+            return;
+        }
+
+        showAuthToast(`Password reset link sent to ${email}! Please check your inbox.`, 'success');
+    });
+}
+
 /* ── Boot All ── */
 document.addEventListener('DOMContentLoaded', () => {
+    refreshSharedStylesheets();
     initLoader();
     initStickyHeader();
     initHamburger();
     initDropdowns();
     initTheme();
     initProfileDropdown();
+    initDirection();
     setActiveNavPage();
+    initMobileAccountSection();
     initScrollReveal();
     initBackToTop();
     initCounters();
@@ -378,4 +716,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initSlider('#testimonialSlider');
     initContactForm('contact-form');
     initNewsletter();
+    initPasswordVisibility();
+    initForgotPassword();
 });
+

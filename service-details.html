@@ -17,11 +17,15 @@
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
-    <!-- Theme Switcher Flicker Fix -->
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function() {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
 </head>
@@ -75,14 +79,14 @@
                     <div class="profile-dropdown-menu" id="profileDropdown">
                         <!-- Premium Dual-Button Section -->
                         <div class="dropdown-auth-section">
-                            <a href="login.html" class="auth-btn login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
-                            <a href="signup.html" class="auth-btn signup-btn"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+                            <a href="login.html" class="auth-btn login-btn">Login</a>
+                            <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
                         </div>
-                        
+
                         <!-- Dashboard Menu Items -->
                         <div class="dropdown-menu-divider"></div>
-                        <a href="user-dashboard.html" class="dropdown-item"><i class="fa-solid fa-chart-line"></i> User Dashboard</a>
-                        <a href="admin-dashboard.html" class="dropdown-item"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a>
+                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
+                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
                     </div>
                 </div>
 

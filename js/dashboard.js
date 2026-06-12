@@ -4,8 +4,25 @@
 (function () {
   'use strict';
 
+  function safeGet(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function safeSet(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
   // ── Theme init ──────────────────────────────
-  const saved = localStorage.getItem('ndTheme') || 'dark';
+  const saved = safeGet('ndTheme') || 'dark';
   document.documentElement.setAttribute('data-theme', saved);
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -86,7 +103,7 @@
         const current = document.documentElement.getAttribute('data-theme');
         const next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('ndTheme', next);
+        safeSet('ndTheme', next);
         this.querySelector('i').className = next === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
       });
       // Set correct icon

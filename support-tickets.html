@@ -61,7 +61,7 @@
         }
 
         .sidebar-link.active {
-            box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.15);
+            box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.08);
         }
 
         /* Main Content Area */
@@ -134,11 +134,16 @@
                 display: none;
             }
         }
-    <!-- Theme Switcher Flicker Fix -->
+    </style>
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function() {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
 </head>
@@ -275,6 +280,7 @@
             </div>
         </main>
     </div>
+    <script src="js/common.js"></script>
 </body>
 
 </html>

@@ -43,7 +43,7 @@
       [data-theme="light"] .contact-form-wrapper {
           background: #ffffff !important;
           border: 1px solid #e2e8f0 !important;
-          box-shadow: 0 15px 35px rgba(0,0,0,0.05) !important;
+          box-shadow: 0 8px 24px rgba(0,0,0,0.03) !important;
       }
       [data-theme="light"] .contact-form-wrapper h3 { color: #0f172a !important; }
       [data-theme="light"] .contact-form-wrapper p { color: #475569 !important; }
@@ -61,11 +61,15 @@
       [data-theme="light"] .map-placeholder h3 { color: #0f172a !important; }
       [data-theme="light"] .map-placeholder p { color: #64748b !important; }
     </style>
-    <!-- Theme Switcher Flicker Fix -->
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function() {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
 </head>

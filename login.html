@@ -93,9 +93,9 @@
             width: 100%;
             padding: 14px 14px 14px 44px;
             border-radius: 12px;
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.75);
             border: 1px solid var(--glass-border);
-            color: var(--text-main);
+            color: #0f172a;
             outline: none;
             font-family: var(--font-body);
             font-size: 0.92rem;
@@ -103,10 +103,34 @@
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
         }
 
+        .auth-input-wrapper input::placeholder {
+            color: #64748b;
+            opacity: 0.8;
+        }
+
+        html[data-theme="dark"] .auth-input-wrapper input {
+            background: rgba(15, 23, 42, 0.6);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        html[data-theme="dark"] .auth-input-wrapper input::placeholder {
+            color: #94a3b8;
+            opacity: 0.6;
+        }
+
         .auth-input-wrapper input:focus {
             border-color: var(--primary);
             background: #ffffff;
-            box-shadow: 0 0 0 4px var(--primary-glow);
+            color: #0f172a;
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        html[data-theme="dark"] .auth-input-wrapper input:focus {
+            background: rgba(15, 23, 42, 0.85);
+            color: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.25);
         }
 
         .auth-banner-graphic {
@@ -137,11 +161,16 @@
                 display: none;
             }
         }
-    <!-- Theme Switcher Flicker Fix -->
+    </style>
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function() {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
 </head>
@@ -198,6 +227,14 @@
         <!-- Form Side -->
         <div class="auth-form-side">
             <div class="auth-card glass-card fade-up">
+                <div class="auth-mobile-logo">
+                    <a href="index.html" class="logo">
+                        <div class="logo-icon-wrap">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <span class="logo-text">Nexus<span>Digital</span></span>
+                    </a>
+                </div>
                 <div style="text-align: center; margin-bottom: 2.5rem;">
                     <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Welcome Back</h2>
                     <p style="color: var(--text-muted); font-size:0.9rem;">Sign in to your digital console</p>
@@ -215,11 +252,12 @@
                     <div class="auth-input-group">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 0.5rem;">
                             <label for="password" style="margin: 0;">Password</label>
-                            <a href="#" style="font-size:0.8rem; color: var(--primary); font-weight:600;">Forgot Password?</a>
+                            <a href="#" id="forgot-password-link" style="font-size:0.8rem; color: var(--primary); font-weight:600;">Forgot Password?</a>
                         </div>
                         <div class="auth-input-wrapper">
                             <i class="fa-solid fa-lock"></i>
-                            <input type="password" id="password" placeholder="••••••••" required>
+                            <input type="password" id="password" class="password-input" placeholder="••••••••" required>
+                            <i class="fa-regular fa-eye password-toggle" aria-label="Toggle Password Visibility"></i>
                         </div>
                     </div>
 
@@ -256,6 +294,7 @@
             </div>
         </div>
     </div>
+    <script src="js/common.js"></script>
 </body>
 
 </html>

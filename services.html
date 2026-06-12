@@ -40,18 +40,22 @@
       [data-theme="light"] .chart-card {
           background: rgba(255,255,255,0.85) !important;
           border: 1px solid rgba(0,0,0,0.08) !important;
-          box-shadow: 0 10px 30px rgba(0,0,0,0.05) !important;
+          box-shadow: 0 6px 16px rgba(0,0,0,0.02) !important;
       }
       [data-theme="light"] .chart-card h4 { color: #0f172a !important; }
       /* skill track */
       [data-theme="light"] .skill-track { background: #e2e8f0 !important; }
       [data-theme="light"] .skill-bar-label span:last-child { color: #2563eb !important; }
     </style>
-    <!-- Theme Switcher Flicker Fix -->
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function() {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
 </head>
@@ -105,14 +109,14 @@
                     <div class="profile-dropdown-menu" id="profileDropdown">
                         <!-- Premium Dual-Button Section -->
                         <div class="dropdown-auth-section">
-                            <a href="login.html" class="auth-btn login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
-                            <a href="signup.html" class="auth-btn signup-btn"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+                            <a href="login.html" class="auth-btn login-btn">Login</a>
+                            <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
                         </div>
-                        
+
                         <!-- Dashboard Menu Items -->
                         <div class="dropdown-menu-divider"></div>
-                        <a href="user-dashboard.html" class="dropdown-item"><i class="fa-solid fa-chart-line"></i> User Dashboard</a>
-                        <a href="admin-dashboard.html" class="dropdown-item"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a>
+                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
+                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
                     </div>
                 </div>
 
@@ -156,7 +160,7 @@
 
             <div class="services-grid" data-reveal>
                 <div class="info-card" style="border-top: 2px solid #00e1ff;">
-                    <div class="icon-box"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                    <div class="service-visual"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="SEO Optimization"></div>
                     <h3>SEO Optimization</h3>
                     <p style="color:#94a3b8; font-size:.95rem; margin-bottom:1rem;">Dominate search engine results, drive targeted organic traffic, and establish sustainable online presence with our data-backed search strategies.</p>
                     <ul style="color:#94a3b8; font-size:0.88rem; margin-bottom:1.5rem; padding-left:0; list-style:none;">
@@ -168,7 +172,7 @@
                 </div>
 
                 <div class="info-card" style="border-top: 2px solid #0051ff;">
-                    <div class="icon-box" style="background:rgba(0,81,255,0.1); color:#0051ff;"><i class="fa-solid fa-share-nodes"></i></div>
+                    <div class="service-visual"><img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=900&q=80" alt="Social Media Marketing"></div>
                     <h3>Social Media Marketing</h3>
                     <p style="color:#94a3b8; font-size:.95rem; margin-bottom:1rem;">Build viral brand authority and highly engaged communities across all major social networks through bespoke content and target marketing.</p>
                     <ul style="color:#94a3b8; font-size:0.88rem; margin-bottom:1.5rem; padding-left:0; list-style:none;">
@@ -180,7 +184,7 @@
                 </div>
 
                 <div class="info-card" style="border-top: 2px solid #7c3aed;">
-                    <div class="icon-box" style="background:rgba(124,58,237,0.1); color:#7c3aed;"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="service-visual"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Web Development"></div>
                     <h3>Web Development</h3>
                     <p style="color:#94a3b8; font-size:.95rem; margin-bottom:1rem;">Stunning, immersive, and custom-designed web applications optimized for speed, search engines, responsiveness, and premium user experience.</p>
                     <ul style="color:#94a3b8; font-size:0.88rem; margin-bottom:1.5rem; padding-left:0; list-style:none;">
@@ -192,7 +196,7 @@
                 </div>
 
                 <div class="info-card" style="border-top: 2px solid #00e1ff;">
-                    <div class="icon-box"><i class="fa-solid fa-rectangle-ad"></i></div>
+                    <div class="service-visual"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="PPC Advertising"></div>
                     <h3>PPC Advertising</h3>
                     <p style="color:#94a3b8; font-size:.95rem; margin-bottom:1rem;">Generate instant lead flow and high returns on investment with precisely targeted search, social, and programmatic ad campaigns.</p>
                     <ul style="color:#94a3b8; font-size:0.88rem; margin-bottom:1.5rem; padding-left:0; list-style:none;">
@@ -204,7 +208,7 @@
                 </div>
 
                 <div class="info-card" style="border-top: 2px solid #0051ff;">
-                    <div class="icon-box" style="background:rgba(0,81,255,0.1); color:#0051ff;"><i class="fa-solid fa-lightbulb"></i></div>
+                    <div class="service-visual"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c5d?auto=format&fit=crop&w=900&q=80" alt="Branding Strategy"></div>
                     <h3>Branding Strategy</h3>
                     <p style="color:#94a3b8; font-size:.95rem; margin-bottom:1rem;">Define your voice, values, and visual assets to establish lasting luxury brand presence and recognition among high-end audiences.</p>
                     <ul style="color:#94a3b8; font-size:0.88rem; margin-bottom:1.5rem; padding-left:0; list-style:none;">
@@ -216,7 +220,7 @@
                 </div>
 
                 <div class="info-card" style="border-top: 2px solid #7c3aed;">
-                    <div class="icon-box" style="background:rgba(124,58,237,0.1); color:#7c3aed;"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="service-visual"><img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80" alt="Analytics and Business Intelligence"></div>
                     <h3>Analytics & BI</h3>
                     <p style="color:#94a3b8; font-size:.95rem; margin-bottom:1rem;">Visualize your performance and unlock hidden optimizations with enterprise-grade data dashboards and reporting dashboards.</p>
                     <ul style="color:#94a3b8; font-size:0.88rem; margin-bottom:1.5rem; padding-left:0; list-style:none;">
@@ -321,7 +325,7 @@
                                 <h4 style="font-size:1.4rem; color:#ff4f4f;" id="currLeads">150</h4>
                                 <p style="font-size:0.75rem; color:#94a3b8; margin:0;">Current Monthly Leads</p>
                             </div>
-                            <div class="glass-card" style="padding:1rem; border-color:rgba(0,225,255,0.3); box-shadow:0 0 15px rgba(0,225,255,0.1);">
+                            <div class="glass-card" style="padding:1rem; border-color:rgba(0,225,255,0.3); box-shadow:0 0 8px rgba(0,225,255,0.06);">
                                 <h4 style="font-size:1.4rem; color:#00e1ff;" id="nexusLeads">368</h4>
                                 <p style="font-size:0.75rem; color:#e2e8f0; margin:0;">Projected Leads (+145%)</p>
                             </div>
@@ -353,7 +357,7 @@
                                 <span style="font-size:0.75rem; color:#94a3b8;">Month 4</span>
                             </div>
                             <div style="text-align:center; width:15%;">
-                                <div style="background:var(--gradient-primary); height:170px; border-radius:4px; margin-bottom:8px; transition:all 0.3s ease; box-shadow:0 0 15px rgba(0,225,255,0.3);"></div>
+                                <div style="background:var(--gradient-primary); height:170px; border-radius:4px; margin-bottom:8px; transition:all 0.3s ease; box-shadow:0 0 8px rgba(0,225,255,0.15);"></div>
                                 <span style="font-size:0.75rem; color:#00e1ff; font-weight:700;">Month 5</span>
                             </div>
                         </div>

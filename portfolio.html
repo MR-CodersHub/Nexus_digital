@@ -50,14 +50,14 @@
             background: rgba(255, 255, 255, 0.08);
             transform: translateY(-2px);
             border-color: rgba(0, 225, 255, 0.3);
-            box-shadow: 0 4px 15px rgba(0, 225, 255, 0.1);
+            box-shadow: 0 4px 10px rgba(0, 225, 255, 0.05);
         }
 
         .filter-btn.active {
             background: var(--gradient-primary);
             border-color: transparent !important;
             color: #ffffff !important;
-            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.35), 0 0 15px rgba(0, 225, 255, 0.2);
+            box-shadow: 0 6px 15px rgba(124, 58, 237, 0.15), 0 0 10px rgba(0, 225, 255, 0.1);
         }
 
         /* Light theme overrides for filters */
@@ -71,13 +71,13 @@
             color: #0f172a;
             background: rgba(0, 0, 0, 0.06);
             border-color: rgba(37, 99, 235, 0.2);
-            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.08);
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.04);
         }
 
         [data-theme="light"] .filter-btn.active {
             background: #2563eb !important;
             color: #ffffff !important;
-            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3) !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15) !important;
         }
 
         /* ── Portfolio Grid & Card Redesign ── */
@@ -103,7 +103,7 @@
         .portfolio-item:hover {
             transform: translateY(-8px);
             border-color: rgba(0, 225, 255, 0.4);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 225, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), 0 0 12px rgba(0, 225, 255, 0.08);
         }
 
         .portfolio-img {
@@ -153,13 +153,13 @@
             font-size: 1.3rem;
             transform: scale(0.7);
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+            box-shadow: 0 6px 12px rgba(124, 58, 237, 0.15);
         }
 
         .portfolio-link:hover {
             background: #00e1ff;
             color: #020617;
-            box-shadow: 0 0 15px #00e1ff;
+            box-shadow: 0 0 8px rgba(0, 225, 255, 0.4);
             transform: scale(1.1) rotate(45deg);
         }
 
@@ -209,7 +209,7 @@
 
         [data-theme="light"] .portfolio-item:hover {
             border-color: rgba(37, 99, 235, 0.3);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 0 15px rgba(37, 99, 235, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04), 0 0 10px rgba(37, 99, 235, 0.05);
         }
 
         [data-theme="light"] .portfolio-info {
@@ -273,7 +273,7 @@
         .stat-item:hover {
             transform: translateY(-5px);
             border-color: rgba(124, 58, 237, 0.3);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(124, 58, 237, 0.1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15), 0 0 10px rgba(124, 58, 237, 0.05);
         }
 
         .stat-item h3 {
@@ -299,12 +299,12 @@
         [data-theme="light"] .stat-item {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.02);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
         }
 
         [data-theme="light"] .stat-item:hover {
             border-color: rgba(37, 99, 235, 0.2);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
         }
 
         [data-theme="light"] .stat-item h3 {
@@ -338,11 +338,15 @@
             }
         }
     </style>
-    <!-- Theme Switcher Flicker Fix -->
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function() {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
 </head>
@@ -396,14 +400,14 @@
                     <div class="profile-dropdown-menu" id="profileDropdown">
                         <!-- Premium Dual-Button Section -->
                         <div class="dropdown-auth-section">
-                            <a href="login.html" class="auth-btn login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
-                            <a href="signup.html" class="auth-btn signup-btn"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+                            <a href="login.html" class="auth-btn login-btn">Login</a>
+                            <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
                         </div>
-                        
+
                         <!-- Dashboard Menu Items -->
                         <div class="dropdown-menu-divider"></div>
-                        <a href="user-dashboard.html" class="dropdown-item"><i class="fa-solid fa-chart-line"></i> User Dashboard</a>
-                        <a href="admin-dashboard.html" class="dropdown-item"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a>
+                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
+                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
                     </div>
                 </div>
 
@@ -457,13 +461,13 @@
                 <!-- Project 1 -->
                 <div class="portfolio-item glass-card mix web" data-category="web">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tech Startup Redesign">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="FinTech Product Launch">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>Tech Startup Redesign</h3>
+                        <h3>FinTech Product Launch</h3>
                         <p>Web Design</p>
                     </div>
                 </div>
@@ -471,13 +475,13 @@
                 <!-- Project 2 -->
                 <div class="portfolio-item glass-card mix marketing" data-category="marketing">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1533750516457-a7f992034fec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Social Media Campaign">
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Retail Growth Campaign">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>Social Media Campaign</h3>
+                        <h3>Retail Growth Campaign</h3>
                         <p>Marketing</p>
                     </div>
                 </div>
@@ -485,13 +489,13 @@
                 <!-- Project 3 -->
                 <div class="portfolio-item glass-card mix branding" data-category="branding">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Corporate Identity">
+                        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80" alt="Wellness Brand Refresh">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>Corporate Identity</h3>
+                        <h3>Wellness Brand Refresh</h3>
                         <p>Branding</p>
                     </div>
                 </div>
@@ -499,13 +503,13 @@
                 <!-- Project 4 -->
                 <div class="portfolio-item glass-card mix web" data-category="web">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="E-Commerce Platform">
+                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80" alt="SaaS Analytics Dashboard">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>E-Commerce Platform</h3>
+                        <h3>SaaS Analytics Dashboard</h3>
                         <p>Web Design</p>
                     </div>
                 </div>
@@ -513,13 +517,13 @@
                 <!-- Project 5 -->
                 <div class="portfolio-item glass-card mix marketing" data-category="marketing">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="SEO Optimization Plan">
+                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="Lead Magnet Series">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>SEO Optimization Plan</h3>
+                        <h3>Lead Magnet Series</h3>
                         <p>Marketing</p>
                     </div>
                 </div>
@@ -527,13 +531,13 @@
                 <!-- Project 6 -->
                 <div class="portfolio-item glass-card mix branding" data-category="branding">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Brand Identity Refresh">
+                        <img src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=800&q=80" alt="Hospitality Identity System">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>Brand Identity Refresh</h3>
+                        <h3>Hospitality Identity System</h3>
                         <p>Branding</p>
                     </div>
                 </div>

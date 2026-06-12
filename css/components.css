@@ -11,6 +11,7 @@
     overflow: hidden;
     background: #020617;
     padding-top: 100px;
+    padding-bottom: 60px;
 }
 
 .page-banner::before {
@@ -86,7 +87,7 @@
 
 .page-banner-content h1 {
     font-size: 3.2rem;
-    font-weight: 800;
+    font-weight: 600;
     margin-bottom: 1rem;
     font-family: 'Outfit', sans-serif;
 }
@@ -112,7 +113,7 @@
 }
 
 .breadcrumb a {
-    color: var(--primary, #00e1ff);
+    color: var(--primary, #7c3aed);
     text-decoration: none;
     transition: opacity 0.2s;
 }
@@ -177,25 +178,42 @@
 .info-card:hover {
     border-color: rgba(0, 225, 255, 0.25);
     transform: translateY(-6px);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.service-visual {
+    width: 100%;
+    height: 140px;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(15, 23, 42, 0.35);
+}
+
+.service-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
 }
 
 .icon-box {
     width: 56px;
     height: 56px;
     border-radius: 12px;
-    background: rgba(0, 225, 255, 0.1);
+    background: rgba(124, 58, 237, 0.08);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 1.4rem;
-    color: #00e1ff;
+    color: var(--primary);
     margin-bottom: 1.2rem;
     transition: all 0.3s ease;
 }
 
 .info-card:hover .icon-box {
-    background: linear-gradient(135deg, #00e1ff 0%, #0051ff 100%);
+    background: var(--gradient-primary);
     color: #fff;
 }
 
@@ -212,7 +230,7 @@
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(to bottom, #00e1ff, #0051ff, transparent);
+    background: linear-gradient(to bottom, var(--primary), var(--secondary), transparent);
 }
 
 .timeline-item {
@@ -230,15 +248,15 @@
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    background: #00e1ff;
-    box-shadow: 0 0 12px rgba(0, 225, 255, 0.6);
+    background: var(--primary);
+    box-shadow: 0 0 12px var(--primary-glow);
     border: 2px solid #020617;
 }
 
 .timeline-num {
     font-size: 0.78rem;
-    font-weight: 700;
-    color: #00e1ff;
+    font-weight: 500;
+    color: var(--primary);
     text-transform: uppercase;
     letter-spacing: 0.1em;
     margin-bottom: 6px;
@@ -274,9 +292,9 @@
 }
 
 .compare-table th {
-    background: rgba(0, 225, 255, 0.06);
+    background: var(--primary-glow);
     font-family: 'Outfit', sans-serif;
-    font-weight: 700;
+    font-weight: 600;
     color: #e2e8f0;
 }
 
@@ -292,7 +310,7 @@
     background: rgba(255, 255, 255, 0.01);
 }
 
-.compare-table td.highlight { color: #00e1ff; font-weight: 600; }
+.compare-table td.highlight { color: var(--primary); font-weight: 600; }
 .compare-table .check { color: #10b981; }
 .compare-table .cross { color: #ef4444; }
 
@@ -333,10 +351,10 @@
 }
 
 .sidebar-search button {
-    background: #00e1ff;
+    background: var(--gradient-primary);
     border: none;
     padding: 10px 14px;
-    color: #000;
+    color: #fff;
     cursor: pointer;
 }
 
@@ -352,7 +370,7 @@
 }
 
 .category-list li:last-child { border-bottom: none; }
-.category-list li:hover { color: #00e1ff; }
+.category-list li:hover { color: var(--primary); }
 .category-list li span { font-size: 0.8rem; }
 
 .recent-post {
@@ -402,9 +420,9 @@
 }
 
 .tag-item:hover {
-    background: rgba(0, 225, 255, 0.1);
-    border-color: rgba(0, 225, 255, 0.3);
-    color: #00e1ff;
+    background: var(--primary-glow);
+    border-color: rgba(124, 58, 237, 0.35);
+    color: var(--primary);
 }
 
 /* ── Office location card ── */
@@ -424,12 +442,12 @@
 .office-card .office-icon {
     width: 48px;
     height: 48px;
-    background: rgba(0, 225, 255, 0.1);
+    background: rgba(124, 58, 237, 0.08);
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #00e1ff;
+    color: var(--primary);
     font-size: 1.2rem;
     margin-bottom: 1rem;
 }
@@ -455,7 +473,7 @@
     font-size: 0.9rem;
     font-weight: 500;
 }
-.skill-bar-label span:last-child { color: #00e1ff; }
+.skill-bar-label span:last-child { color: var(--primary); }
 .skill-track {
     height: 6px;
     background: rgba(255, 255, 255, 0.06);
@@ -464,7 +482,7 @@
 }
 .skill-fill {
     height: 100%;
-    background: linear-gradient(90deg, #00e1ff, #0051ff);
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
     border-radius: 10px;
     width: 0;
     transition: width 1.5s ease-in-out;
@@ -472,6 +490,7 @@
 
 /* ── Page-specific responsive ── */
 @media (max-width: 768px) {
+    .page-banner { padding-bottom: 40px; }
     .page-banner-content h1 { font-size: 2.2rem; }
     .inner-section { padding: 60px 0; }
     .cta-strip h2 { font-size: 1.8rem; }
@@ -514,7 +533,7 @@
     border-radius: 12px;
     padding: 10px 0;
     min-width: 220px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
     opacity: 0;
     visibility: hidden;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -537,8 +556,8 @@
 }
 
 .dropdown-menu li a:hover {
-    background: rgba(0, 225, 255, 0.1) !important;
-    color: #00e1ff !important;
+    background: var(--primary-glow) !important;
+    color: var(--primary) !important;
     padding-left: 25px !important;
 }
 
@@ -568,3 +587,42 @@
         display: block;
     }
 }
+
+/* ── Layout Direction (RTL) Component Overrides ── */
+
+/* Timeline RTL support */
+html[dir="rtl"] .timeline {
+    padding-left: 0 !important;
+    padding-right: 2rem !important;
+}
+html[dir="rtl"] .timeline::before {
+    left: auto !important;
+    right: 0 !important;
+}
+html[dir="rtl"] .timeline-item {
+    padding-left: 0 !important;
+    padding-right: 2rem !important;
+}
+html[dir="rtl"] .timeline-dot {
+    left: auto !important;
+    right: -2.4rem !important;
+}
+
+/* Comparison table first column text alignment */
+html[dir="rtl"] .compare-table th:first-child,
+html[dir="rtl"] .compare-table td:first-child {
+    text-align: right !important;
+}
+
+/* Header dropdown submenus alignments */
+html[dir="rtl"] .dropdown-menu {
+    padding: 5px 15px 5px 0 !important;
+}
+html[dir="rtl"] .dropdown-menu li a {
+    text-align: right !important;
+}
+html[dir="rtl"] .dropdown-menu li a:hover {
+    padding-left: 20px !important;
+    padding-right: 25px !important;
+}
+

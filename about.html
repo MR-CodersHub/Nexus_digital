@@ -38,7 +38,7 @@
       background: rgba(124, 58, 237, 0.1);
       border: 1px solid rgba(124, 58, 237, 0.3);
       color: #6d28d9;
-      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+      box-shadow: 0 4px 8px rgba(124, 58, 237, 0.08);
       backdrop-filter: blur(8px);
     }
 
@@ -78,7 +78,7 @@
     [data-theme="light"] .feature-box {
       background: rgba(255, 255, 255, 0.8);
       border: 1px solid rgba(0, 0, 0, 0.08);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
     }
 
     [data-theme="light"] .feature-box h4 {
@@ -91,13 +91,13 @@
 
     [data-theme="light"] .about-image img,
     [data-theme="light"] .why-container img {
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04);
     }
 
     [data-theme="light"] .experience-badge {
       background: rgba(255, 255, 255, 0.9);
       border: 1px solid rgba(0, 0, 0, 0.1);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
     }
 
     [data-theme="light"] .experience-badge h3 {
@@ -119,13 +119,13 @@
     [data-theme="light"] .stat-item {
       background: #ffffff;
       border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     [data-theme="light"] .stat-item:hover {
       transform: translateY(-5px);
-      box-shadow: 0 15px 35px rgba(0, 81, 255, 0.1);
+      box-shadow: 0 8px 20px rgba(0, 81, 255, 0.05);
     }
 
     [data-theme="light"] .stat-item h3 {
@@ -145,13 +145,13 @@
     [data-theme="light"] .info-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     [data-theme="light"] .info-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
     }
 
     [data-theme="light"] .info-card h3 {
@@ -173,14 +173,14 @@
 
     [data-theme="light"] .timeline-dot {
       background: #2563eb;
-      box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 0 8px rgba(37, 99, 235, 0.15);
       border: 2px solid #ffffff;
     }
 
     [data-theme="light"] .timeline-item {
       background: #ffffff;
       border: 1px solid rgba(0, 0, 0, 0.06);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
       border-radius: 12px;
       padding: 1.5rem;
       margin-bottom: 2rem;
@@ -208,7 +208,7 @@
     [data-theme="light"] .team-card {
       background: #ffffff;
       border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
     }
 
     [data-theme="light"] .team-info h3 {
@@ -232,11 +232,15 @@
       border-color: #2563eb;
     }
   </style>
-  <!-- Theme Switcher Flicker Fix -->
+  <!-- Theme & Direction Switcher Flicker Fix -->
   <script>
     (function () {
       const saved = localStorage.getItem('ndTheme') || 'dark';
       document.documentElement.setAttribute('data-theme', saved);
+
+      const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+      document.documentElement.setAttribute('dir', savedDir);
     })();
   </script>
 </head>
@@ -280,17 +284,15 @@
           <div class="profile-dropdown-menu" id="profileDropdown">
             <!-- Premium Dual-Button Section -->
             <div class="dropdown-auth-section">
-              <a href="login.html" class="auth-btn login-btn"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
-              <a href="signup.html" class="auth-btn signup-btn"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+              <a href="login.html" class="auth-btn login-btn">Login</a>
+              <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
             </div>
 
-            <!-- Dashboard Menu Items -->
-            <div class="dropdown-menu-divider"></div>
-            <a href="user-dashboard.html" class="dropdown-item"><i class="fa-solid fa-chart-line"></i> User
-              Dashboard</a>
-            <a href="admin-dashboard.html" class="dropdown-item"><i class="fa-solid fa-user-shield"></i> Admin
-              Dashboard</a>
-          </div>
+                        <!-- Dashboard Menu Items -->
+                        <div class="dropdown-menu-divider"></div>
+                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
+                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
+                    </div>
         </div>
 
         <a href="contact.html" class="header-cta d-none-mobile">Get Started <i class="fa-solid fa-arrow-right"></i></a>
@@ -315,6 +317,34 @@
           <span class="sep"><i class="fa-solid fa-chevron-right"></i></span>
           <span>About Us</span>
         </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="inner-section bg-alt counters-section">
+    <div class="container">
+      <div class="section-header text-center" data-reveal>
+        <span class="badge">By The Numbers</span>
+        <h2 class="section-title">Results That <span class="text-gradient">Speak Volumes</span></h2>
+      </div>
+      <div class="stats-container" style="grid-template-columns:repeat(4,1fr);margin-top:2rem;" data-reveal>
+        <div class="stat-item glass-card">
+          <h3><span class="counter" data-target="450">0</span>+</h3>
+          <p>Live Websites</p>
+        </div>
+        <div class="stat-item glass-card">
+          <h3><span class="counter" data-target="750">0</span>+</h3>
+          <p>Happy Clients</p>
+        </div>
+        <div class="stat-item glass-card">
+          <h3><span class="counter" data-target="35">0</span>+</h3>
+          <p>Industry Awards</p>
+        </div>
+        <div class="stat-item glass-card">
+          <h3><span class="counter" data-target="120">0</span>+</h3>
+          <p>Team Members</p>
+        </div>
       </div>
     </div>
   </section>
@@ -357,34 +387,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Stats -->
-  <section class="inner-section bg-alt counters-section">
-    <div class="container">
-      <div class="section-header text-center" data-reveal>
-        <span class="badge">By The Numbers</span>
-        <h2 class="section-title">Results That <span class="text-gradient">Speak Volumes</span></h2>
-      </div>
-      <div class="stats-container" style="grid-template-columns:repeat(4,1fr);margin-top:2rem;" data-reveal>
-        <div class="stat-item glass-card">
-          <h3><span class="counter" data-target="450">0</span>+</h3>
-          <p>Live Websites</p>
-        </div>
-        <div class="stat-item glass-card">
-          <h3><span class="counter" data-target="750">0</span>+</h3>
-          <p>Happy Clients</p>
-        </div>
-        <div class="stat-item glass-card">
-          <h3><span class="counter" data-target="35">0</span>+</h3>
-          <p>Industry Awards</p>
-        </div>
-        <div class="stat-item glass-card">
-          <h3><span class="counter" data-target="120">0</span>+</h3>
-          <p>Team Members</p>
         </div>
       </div>
     </div>
@@ -498,54 +500,54 @@
       <div class="team-grid" data-reveal>
         <div class="team-card glass-card">
           <div class="team-img">
-            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&h=500&q=80" alt="David Miller">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&h=500&q=80" alt="Ava Patel">
             <div class="team-socials">
               <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
               <a href="#"><i class="fa-brands fa-twitter"></i></a>
             </div>
           </div>
           <div class="team-info">
-            <h3>David Miller</h3>
-            <p>CEO & Co-Founder</p>
+            <h3>Ava Patel</h3>
+            <p>Chief Strategy Officer</p>
           </div>
         </div>
         <div class="team-card glass-card">
           <div class="team-img">
-            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&h=500&q=80" alt="Sarah Johnson">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=500&h=500&q=80" alt="Jordan Miles">
             <div class="team-socials">
               <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
               <a href="#"><i class="fa-brands fa-twitter"></i></a>
             </div>
           </div>
           <div class="team-info">
-            <h3>Sarah Johnson</h3>
-            <p>CMO & Co-Founder</p>
+            <h3>Jordan Miles</h3>
+            <p>Creative Director</p>
           </div>
         </div>
         <div class="team-card glass-card">
           <div class="team-img">
-            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=500&q=80" alt="Michael Chen">
+            <img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?auto=format&fit=crop&w=500&h=500&q=80" alt="Nina Alvarez">
             <div class="team-socials">
               <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
               <a href="#"><i class="fa-brands fa-twitter"></i></a>
             </div>
           </div>
           <div class="team-info">
-            <h3>Michael Chen</h3>
-            <p>CTO</p>
+            <h3>Nina Alvarez</h3>
+            <p>Performance Growth Lead</p>
           </div>
         </div>
         <div class="team-card glass-card">
           <div class="team-img">
-            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=500&h=500&q=80" alt="Emily Davis">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=500&q=80" alt="Theo Grant">
             <div class="team-socials">
               <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
               <a href="#"><i class="fa-brands fa-twitter"></i></a>
             </div>
           </div>
           <div class="team-info">
-            <h3>Emily Davis</h3>
-            <p>Head of Strategy</p>
+            <h3>Theo Grant</h3>
+            <p>Brand Systems Lead</p>
           </div>
         </div>
       </div>

@@ -66,7 +66,7 @@
         }
 
         .sidebar-link.active {
-            box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.15);
+            box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.08);
         }
 
         /* Main Content Area */
@@ -192,11 +192,15 @@
             }
         }
     </style>
-    <!-- Theme Switcher Flicker Fix -->
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function () {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
 </head>
@@ -253,18 +257,6 @@
                 </div>
             </div>
 
-            <!-- Profile Info Widget -->
-            <div
-                style="background: rgba(255, 255, 255, 0.7); border-radius: 16px; padding: 12px; border: 1px solid var(--glass-border); display:flex; align-items:center; gap:12px;">
-                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
-                    alt="Admin User" style="width:38px; height:38px; border-radius:50%; object-fit:cover;">
-                <div>
-                    <h5 style="font-size:0.85rem; margin:0;">Marcus Vance</h5>
-                    <p style="font-size:0.72rem; color:var(--text-muted); margin:0;">Administrator</p>
-                </div>
-                <a href="login.html" style="margin-left:auto; color:var(--text-muted);"><i
-                        class="fa-solid fa-arrow-right-from-bracket"></i></a>
-            </div>
         </aside>
 
         <!-- Main Workspace -->
@@ -277,7 +269,10 @@
                         <i class="fa-solid fa-bars"></i>
                     </button>
                     <div>
-                        <span class="badge">Systems Executive Console</span>
+                        <span class="badge" id="dashGreeting">Welcome Back, Marcus Vance</span>
+                        <p id="dashWelcomeText"
+                            style="margin: 0.25rem 0 0; color: var(--text-muted); font-size: 0.95rem; line-height: 1.4;">
+                            Manage your campaigns, analytics, reports, and account activity from one place.</p>
                         <h1 style="font-size: 2.2rem; margin-top: 0.2rem;" id="dash-page-title">Nexus Admin Manager</h1>
                     </div>
                 </div>
@@ -296,6 +291,31 @@
                         <span
                             style="position:absolute; top:8px; right:8px; width:8px; height:8px; background:#ef4444; border-radius:50%;"></span>
                     </div>
+
+                    <!-- Profile / Account Dropdown -->
+                    <div class="profile-dropdown-wrapper">
+                        <button class="profile-btn" id="dashProfileToggle" style="padding:0; overflow:hidden;"
+                            aria-label="Account Settings">
+                            <img id="dashAvatarImg"
+                                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80"
+                                alt="Profile" style="width:100%; height:100%; object-fit:cover;">
+                        </button>
+                        <div class="profile-dropdown-menu" id="dashProfileDropdown">
+                            <div style="padding: 4px 8px 12px 8px; text-align: left;">
+                                <h5 style="margin:0; font-size:0.9rem;" id="dashDropdownName">Marcus Vance</h5>
+                                <p style="margin:4px 0 0 0; font-size:0.75rem; color:var(--text-muted);"
+                                    id="dashDropdownRole">Administrator</p>
+                            </div>
+                            <div class="dropdown-menu-divider"></div>
+                            <a href="user-dashboard.html" class="dropdown-item"><i class="fa-solid fa-user"></i> Switch
+                                to Client</a>
+                            <a href="#" class="dropdown-item" id="adminDropdownSettings"><i
+                                    class="fa-solid fa-sliders"></i> Settings</a>
+                            <a href="login.html" class="dropdown-item" style="color: #ef4444;" id="dashLogoutBtn"><i
+                                    class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
@@ -905,6 +925,94 @@
     <!-- Scripts -->
     <script src="js/dashboard.js"></script>
     <script src="js/common.js"></script>
+
+    <!-- Dashboard Profile Dropdown & Dynamic Welcome Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. Dynamic Greeting & Name loading
+            const isAdmin = window.location.pathname.includes('admin-dashboard.html');
+            const defaultName = isAdmin ? 'Marcus Vance' : 'Alex Rivera';
+            const defaultRole = isAdmin ? 'Administrator' : 'Client Account';
+
+            // Retrieve logged-in user name
+            let activeName = localStorage.getItem('activeUser') || localStorage.getItem('fullname') || defaultName;
+            try {
+                const currentUserStr = localStorage.getItem('currentUser');
+                if (currentUserStr) {
+                    const parsed = JSON.parse(currentUserStr);
+                    if (parsed && (parsed.name || parsed.fullname)) {
+                        activeName = parsed.name || parsed.fullname;
+                    }
+                }
+            } catch (e) { }
+
+            // Update the welcome badge with a permanent, professional heading
+            const badgeGreeting = document.getElementById('dashGreeting');
+            if (badgeGreeting) {
+                badgeGreeting.textContent = 'Welcome Back, ' + activeName;
+            }
+
+            // Update the supporting welcome copy under the heading
+            const welcomeText = document.getElementById('dashWelcomeText');
+            if (welcomeText) {
+                welcomeText.textContent = 'Manage your campaigns, analytics, reports, and account activity from one place.';
+            }
+
+            // Update dropdown name and role
+            const dropdownName = document.getElementById('dashDropdownName');
+            const dropdownRole = document.getElementById('dashDropdownRole');
+            if (dropdownName) dropdownName.textContent = activeName;
+            if (dropdownRole) dropdownRole.textContent = defaultRole;
+
+            // Prefill full name in settings input if on settings.html
+            const fullnameInput = document.getElementById('fullname');
+            if (fullnameInput) {
+                fullnameInput.value = activeName;
+                const settingsForm = fullnameInput.closest('form');
+                if (settingsForm) {
+                    settingsForm.addEventListener('submit', function () {
+                        localStorage.setItem('activeUser', fullnameInput.value);
+                    });
+                }
+            }
+
+            // 2. Toggle Dropdown Menu
+            const toggleBtn = document.getElementById('dashProfileToggle');
+            const dropdownMenu = document.getElementById('dashProfileDropdown');
+            if (toggleBtn && dropdownMenu) {
+                toggleBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    dropdownMenu.classList.toggle('active');
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!toggleBtn.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                        dropdownMenu.classList.remove('active');
+                    }
+                });
+
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'Escape') {
+                        dropdownMenu.classList.remove('active');
+                    }
+                });
+            }
+
+            // 3. Admin specific Settings action
+            const adminSettingsBtn = document.getElementById('adminDropdownSettings');
+            if (adminSettingsBtn) {
+                adminSettingsBtn.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    dropdownMenu.classList.remove('active');
+                    const sidebarSettingsLink = document.querySelector('.sidebar-link[data-section="settings"]');
+                    if (sidebarSettingsLink) {
+                        sidebarSettingsLink.click();
+                    }
+                });
+            }
+        });
+    </script>
+
 </body>
 
 </html>

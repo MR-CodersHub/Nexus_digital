@@ -15,11 +15,15 @@
     <!-- CSS -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
-    <!-- Theme Switcher Flicker Fix -->
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function () {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
 </head>
@@ -73,18 +77,14 @@
                     <div class="profile-dropdown-menu" id="profileDropdown">
                         <!-- Premium Dual-Button Section -->
                         <div class="dropdown-auth-section">
-                            <a href="login.html" class="auth-btn login-btn"><i class="fa-solid fa-right-to-bracket"></i>
-                                Login</a>
-                            <a href="signup.html" class="auth-btn signup-btn"><i class="fa-solid fa-user-plus"></i> Sign
-                                Up</a>
+                            <a href="login.html" class="auth-btn login-btn">Login</a>
+                            <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
                         </div>
 
                         <!-- Dashboard Menu Items -->
                         <div class="dropdown-menu-divider"></div>
-                        <a href="user-dashboard.html" class="dropdown-item"><i class="fa-solid fa-chart-line"></i> User
-                            Dashboard</a>
-                        <a href="admin-dashboard.html" class="dropdown-item"><i class="fa-solid fa-user-shield"></i>
-                            Admin Dashboard</a>
+                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
+                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
                     </div>
                 </div>
 
@@ -115,10 +115,19 @@
                     <a href="#services" class="btn btn-primary glow-btn">Get Started</a>
                     <a href="#about" class="btn btn-outline play-btn"><i class="fa-solid fa-play"></i> Watch Video</a>
                 </div>
-            </div>
-            <div class="hero-image" data-scroll>
-                <div class="image-wrapper">
-                    <img src="images/hero-businessman.png" alt="Professional Businessman">
+                <div class="hero-stats-grid">
+                    <div class="hero-stat-card">
+                        <h3>150%+</h3>
+                        <p>Traffic Growth</p>
+                    </div>
+                    <div class="hero-stat-card">
+                        <h3>4.8x</h3>
+                        <p>Average ROAS</p>
+                    </div>
+                    <div class="hero-stat-card">
+                        <h3>24/7</h3>
+                        <p>Real-Time Dashboards</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -238,7 +247,7 @@
                 </a>
                 <a href="service-ppc.html" class="service-card glass-card" data-scroll
                     style="display:block; text-decoration:none; color:inherit; cursor:pointer;">
-                    <div class="service-icon"><i class="fa-solid fa-rectangle-ad"></i></div>
+                    <div class="service-icon"><i class="fa-solid fa-chart-bar"></i></div>
                     <h3>PPC Advertising</h3>
                     <p>Maximize your ROI with highly targeted ad campaigns on Google Ads, Facebook Ads, and other
                         advertising networks.</p>
@@ -333,85 +342,85 @@
             <div class="portfolio-grid">
                 <div class="portfolio-item glass-card mix web" data-category="web" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Project 1">
+                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80"
+                            alt="AI Commerce Experience">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
                                     class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>Tech Startup Redesign</h3>
+                        <h3>AI Commerce Experience</h3>
                         <p>Web Design</p>
                     </div>
                 </div>
                 <div class="portfolio-item glass-card mix marketing" data-category="marketing" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1533750516457-a7f992034fec?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Project 2">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80"
+                            alt="B2B Content Launch">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
                                     class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>Social Media Campaign</h3>
+                        <h3>B2B Content Launch</h3>
                         <p>Marketing</p>
                     </div>
                 </div>
                 <div class="portfolio-item glass-card mix branding" data-category="branding" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Project 3">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                            alt="Luxury Brand System">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
                                     class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>Corporate Identity</h3>
+                        <h3>Luxury Brand System</h3>
                         <p>Branding</p>
                     </div>
                 </div>
                 <div class="portfolio-item glass-card mix web" data-category="web" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Project 4">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
+                            alt="Conversion-Focused Platform">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
                                     class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>E-Commerce Platform</h3>
+                        <h3>Conversion-Focused Platform</h3>
                         <p>Web Design</p>
                     </div>
                 </div>
                 <div class="portfolio-item glass-card mix marketing" data-category="marketing" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Project 5">
+                        <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c5d?auto=format&fit=crop&w=800&q=80"
+                            alt="Social Growth Sprint">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
                                     class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>SEO Optimization Plan</h3>
+                        <h3>Social Growth Sprint</h3>
                         <p>Marketing</p>
                     </div>
                 </div>
                 <div class="portfolio-item glass-card mix branding" data-category="branding" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                            alt="Project 6">
+                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80"
+                            alt="Visual Identity Refresh">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
                                     class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
                     </div>
                     <div class="portfolio-info">
-                        <h3>Brand Identity Refresh</h3>
+                        <h3>Visual Identity Refresh</h3>
                         <p>Branding</p>
                     </div>
                 </div>
@@ -430,7 +439,8 @@
             <div class="team-grid">
                 <div class="team-card glass-card" data-scroll>
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&h=500&q=80" alt="Team Member">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&h=500&q=80"
+                            alt="Team Member">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
                             <a href="#"><i class="fa-brands fa-twitter"></i></a>
@@ -438,13 +448,14 @@
                         </div>
                     </div>
                     <div class="team-info">
-                        <h3>David Miller</h3>
-                        <p>CEO & Founder</p>
+                        <h3>Oliver Hart</h3>
+                        <p>Growth Strategist</p>
                     </div>
                 </div>
                 <div class="team-card glass-card" data-scroll>
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&h=500&q=80" alt="Team Member">
+                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&h=500&q=80"
+                            alt="Team Member">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
                             <a href="#"><i class="fa-brands fa-twitter"></i></a>
@@ -452,13 +463,14 @@
                         </div>
                     </div>
                     <div class="team-info">
-                        <h3>Sarah Johnson</h3>
-                        <p>Marketing Director</p>
+                        <h3>Isabella Cole</h3>
+                        <p>Creative Lead</p>
                     </div>
                 </div>
                 <div class="team-card glass-card" data-scroll>
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=500&q=80" alt="Team Member">
+                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=500&h=500&q=80"
+                            alt="Team Member">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
                             <a href="#"><i class="fa-brands fa-twitter"></i></a>
@@ -466,13 +478,14 @@
                         </div>
                     </div>
                     <div class="team-info">
-                        <h3>Michael Chen</h3>
-                        <p>Lead Developer</p>
+                        <h3>Chloe Bennett</h3>
+                        <p>Conversion Analyst</p>
                     </div>
                 </div>
                 <div class="team-card glass-card" data-scroll>
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=500&h=500&q=80" alt="Team Member">
+                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=500&q=80"
+                            alt="Team Member">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
                             <a href="#"><i class="fa-brands fa-twitter"></i></a>
@@ -480,8 +493,8 @@
                         </div>
                     </div>
                     <div class="team-info">
-                        <h3>Emily Davis</h3>
-                        <p>SEO Specialist</p>
+                        <h3>Samuel Reed</h3>
+                        <p>Client Success Lead</p>
                     </div>
                 </div>
             </div>
@@ -504,7 +517,8 @@
                             organic traffic increased by 200% within the first 6 months. Highly recommended for any
                             business looking to scale!"</p>
                         <div class="client-info">
-                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&h=150&q=80" alt="Client">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&h=150&q=80"
+                                alt="Client">
                             <div>
                                 <h4>James Wilson</h4>
                                 <p>CEO, TechFlow</p>
@@ -517,7 +531,8 @@
                             new website they built for us is stunning, fast, and converts incredibly well. They
                             understood our vision perfectly."</p>
                         <div class="client-info">
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&h=150&q=80" alt="Client">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&h=150&q=80"
+                                alt="Client">
                             <div>
                                 <h4>Laura Martinez</h4>
                                 <p>Founder, ElevateBrand</p>
@@ -530,7 +545,8 @@
                             The transparent reporting and clear communication make them a perfect partner for our
                             ongoing digital strategy."</p>
                         <div class="client-info">
-                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150&q=80" alt="Client">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150&q=80"
+                                alt="Client">
                             <div>
                                 <h4>Robert Taylor</h4>
                                 <p>Marketing VP, GlobalCore</p>
@@ -570,19 +586,25 @@
                     <a href="#" class="btn btn-outline w-100">Choose Plan</a>
                 </div>
 
-                <div class="pricing-card glass-card featured glowing-border" data-scroll>
+                <div class="pricing-card glass-card featured glowing-border" data-scroll style="color: #eff6ff;">
                     <div class="popular-badge">Most Popular</div>
                     <div class="pricing-header">
-                        <h3>Professional</h3>
-                        <div class="price"><span>$</span>1,999<span>/mo</span></div>
-                        <p>Comprehensive marketing for growing companies.</p>
+                        <h3 style="color: #eff6ff;">Professional</h3>
+                        <div class="price" style="color: #eff6ff;"><span style="color: #dbeafe;">$</span>1,999<span
+                                style="color: #dbeafe;">/mo</span></div>
+                        <p style="color: #e5eefb;">Comprehensive marketing for growing companies.</p>
                     </div>
-                    <ul class="pricing-features">
-                        <li><i class="fa-solid fa-check"></i> Advanced SEO Strategies</li>
-                        <li><i class="fa-solid fa-check"></i> 5 Social Media Profiles</li>
-                        <li><i class="fa-solid fa-check"></i> Weekly Analytics Report</li>
-                        <li><i class="fa-solid fa-check"></i> PPC Management (Up to $5k)</li>
-                        <li class="disabled"><i class="fa-solid fa-xmark"></i> Dedicated Account Manager</li>
+                    <ul class="pricing-features" style="color: #eff6ff;">
+                        <li style="color: #eff6ff;"><i class="fa-solid fa-check" style="color: #8bffcc;"></i> Advanced
+                            SEO Strategies</li>
+                        <li style="color: #eff6ff;"><i class="fa-solid fa-check" style="color: #8bffcc;"></i> 5 Social
+                            Media Profiles</li>
+                        <li style="color: #eff6ff;"><i class="fa-solid fa-check" style="color: #8bffcc;"></i> Weekly
+                            Analytics Report</li>
+                        <li style="color: #eff6ff;"><i class="fa-solid fa-check" style="color: #8bffcc;"></i> PPC
+                            Management (Up to $5k)</li>
+                        <li class="disabled" style="color: #cbd5e1;"><i class="fa-solid fa-xmark"
+                                style="color: #cbd5e1;"></i> Dedicated Account Manager</li>
                     </ul>
                     <a href="#" class="btn btn-primary glow-btn w-100">Choose Plan</a>
                 </div>

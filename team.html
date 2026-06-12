@@ -23,8 +23,8 @@
         .team-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2.5rem;
-            margin-top: 1.5rem;
+            gap: 3rem;
+            margin-top: 2.5rem;
         }
 
         .team-card {
@@ -57,7 +57,7 @@
         .team-card:hover {
             transform: translateY(-10px);
             border-color: rgba(124, 58, 237, 0.35);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45), 0 0 25px rgba(124, 58, 237, 0.2);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), 0 0 15px rgba(124, 58, 237, 0.12);
         }
 
         .team-card:hover::after {
@@ -69,7 +69,7 @@
             position: relative;
             overflow: hidden;
             aspect-ratio: 1/1;
-            margin: 1.25rem 1.25rem 0.5rem;
+            margin: 1.5rem 1.5rem 0.75rem;
             border-radius: 20px;
             background: rgba(0, 0, 0, 0.2);
             border: 1px solid rgba(255, 255, 255, 0.05);
@@ -127,12 +127,12 @@
             background: #00e1ff;
             border-color: #00e1ff;
             color: #020617;
-            box-shadow: 0 0 10px rgba(0, 225, 255, 0.5);
+            box-shadow: 0 0 6px rgba(0, 225, 255, 0.25);
             transform: translateY(-3px) scale(1.1);
         }
 
         .team-info {
-            padding: 1.25rem 1.6rem 1.8rem;
+            padding: 1.5rem 1.8rem 2.2rem;
             text-align: center;
         }
 
@@ -140,7 +140,7 @@
             font-size: 1.25rem;
             font-weight: 700;
             color: var(--text-main);
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.5rem;
             font-family: var(--font-heading);
             transition: color 0.3s ease;
         }
@@ -160,7 +160,7 @@
         [data-theme="light"] .team-card {
             background: #ffffff;
             border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
         }
 
         [data-theme="light"] .team-card::after {
@@ -169,7 +169,7 @@
 
         [data-theme="light"] .team-card:hover {
             border-color: rgba(37, 99, 235, 0.3);
-            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08), 0 0 20px rgba(37, 99, 235, 0.1);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.04), 0 0 12px rgba(37, 99, 235, 0.05);
         }
 
         [data-theme="light"] .team-card:hover::after {
@@ -195,7 +195,7 @@
             background: #2563eb;
             border-color: #2563eb;
             color: #ffffff;
-            box-shadow: 0 0 10px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 0 6px rgba(37, 99, 235, 0.2);
         }
 
         [data-theme="light"] .team-info h3 {
@@ -270,13 +270,13 @@
             background: linear-gradient(90deg, #7c3aed 0%, #00e1ff 100%);
             border-radius: 10px;
             width: 0;
-            box-shadow: 0 0 10px rgba(0, 225, 255, 0.3);
+            box-shadow: 0 0 6px rgba(0, 225, 255, 0.15);
             transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         [data-theme="light"] .skill-fill {
             background: linear-gradient(90deg, #7c3aed 0%, #2563eb 100%);
-            box-shadow: 0 0 10px rgba(37, 99, 235, 0.2);
+            box-shadow: 0 0 6px rgba(37, 99, 235, 0.1);
         }
 
         /* Career Join Card Redesign */
@@ -293,7 +293,7 @@
         [data-theme="light"] .skills-section .glass-card {
             background: #ffffff;
             border: 1px solid rgba(0, 0, 0, 0.08);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.02);
         }
 
         .skills-section .glass-card::before {
@@ -338,11 +338,15 @@
             }
         }
     </style>
-    <!-- Theme Switcher Flicker Fix -->
+    <!-- Theme & Direction Switcher Flicker Fix -->
     <script>
         (function () {
             const saved = localStorage.getItem('ndTheme') || 'dark';
             document.documentElement.setAttribute('data-theme', saved);
+
+            const savedDir = localStorage.getItem('ndDir') || 'ltr';
+
+            document.documentElement.setAttribute('dir', savedDir);
         })();
     </script>
 </head>
@@ -396,18 +400,14 @@
                     <div class="profile-dropdown-menu" id="profileDropdown">
                         <!-- Premium Dual-Button Section -->
                         <div class="dropdown-auth-section">
-                            <a href="login.html" class="auth-btn login-btn"><i class="fa-solid fa-right-to-bracket"></i>
-                                Login</a>
-                            <a href="signup.html" class="auth-btn signup-btn"><i class="fa-solid fa-user-plus"></i> Sign
-                                Up</a>
+                            <a href="login.html" class="auth-btn login-btn">Login</a>
+                            <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
                         </div>
 
                         <!-- Dashboard Menu Items -->
                         <div class="dropdown-menu-divider"></div>
-                        <a href="user-dashboard.html" class="dropdown-item"><i class="fa-solid fa-chart-line"></i> User
-                            Dashboard</a>
-                        <a href="admin-dashboard.html" class="dropdown-item"><i class="fa-solid fa-user-shield"></i>
-                            Admin Dashboard</a>
+                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
+                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
                     </div>
                 </div>
 
@@ -584,6 +584,23 @@
                     <div class="team-info">
                         <h3>James Anderson</h3>
                         <p>Relations Specialist</p>
+                    </div>
+                </div>
+
+                <!-- Olivia Reed -->
+                <div class="team-card glass-card">
+                    <div class="team-img">
+                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&h=500&q=80"
+                            alt="Olivia Reed">
+                        <div class="team-socials">
+                            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="team-info">
+                        <h3>Olivia Reed</h3>
+                        <p>Brand Strategist</p>
                     </div>
                 </div>
             </div>
