@@ -32,8 +32,8 @@
             position: relative;
             z-index: 2;
             overflow: hidden;
-            background: rgba(255, 255, 255, 0.4);
-            border-right: 1px solid var(--glass-border);
+            background: linear-gradient(145deg, #0a0f23 0%, #111827 50%, #0d1340 100%);
+            border-right: 1px solid rgba(124, 58, 237, 0.25);
         }
 
         .auth-banner-side::before {
@@ -41,9 +41,23 @@
             position: absolute;
             inset: 0;
             background-image:
-                linear-gradient(rgba(124, 58, 237, 0.05) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(124, 58, 237, 0.05) 1px, transparent 1px);
+                linear-gradient(rgba(124, 58, 237, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(124, 58, 237, 0.07) 1px, transparent 1px);
             background-size: 50px 50px;
+            z-index: -1;
+        }
+
+        /* Glow orb on banner */
+        .auth-banner-side::after {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.18) 0%, transparent 65%);
+            filter: blur(60px);
+            pointer-events: none;
             z-index: -1;
         }
 
@@ -183,13 +197,13 @@
                 <div class="logo-icon-wrap">
                     <i class="fa-solid fa-chart-line"></i>
                 </div>
-                <span class="logo-text">Nexus<span>Digital</span></span>
+                <span class="logo-text" style="color:#e2e8f0;">Nexus<span style="color:var(--primary);">Digital</span></span>
             </a>
 
             <div class="auth-banner-content">
-                <span class="badge">Futuristic Creative Platform</span>
-                <h1 style="font-size: 2.8rem; margin: 1.5rem 0 1rem; line-height:1.1;">Accelerate Your Brand <span class="text-gradient">With Elegant 3D Data</span></h1>
-                <p style="color: var(--text-muted); font-size:1.05rem; line-height: 1.6; max-width: 480px;">Experience our neumorphism-inspired client console with real-time campaign widgets, automated SEO indexing status, and unified team feedback pipelines.</p>
+                <span class="badge" style="color:#e2e8f0 !important; background:rgba(255,255,255,0.08) !important; border-color:rgba(255,255,255,0.15) !important;">Futuristic Creative Platform</span>
+                <h1 style="font-size: 2.8rem; margin: 1.5rem 0 1rem; line-height:1.1; color:#f1f5f9 !important;">Accelerate Your Brand <span class="text-gradient">With Elegant 3D Data</span></h1>
+                <p style="color: #94a3b8; font-size:1.05rem; line-height: 1.6; max-width: 480px;">Experience our neumorphism-inspired client console with real-time campaign widgets, automated SEO indexing status, and unified team feedback pipelines.</p>
             </div>
 
             <div class="auth-banner-graphic">
@@ -198,13 +212,13 @@
                 <!-- Main Glass Widget -->
                 <div class="floating-auth-widget" style="width: 280px; z-index: 2;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1.2rem;">
-                        <span style="font-weight: 700; font-size: 0.9rem;"><i class="fa-solid fa-chart-pie" style="color:var(--primary); margin-right:8px;"></i> Campaign ROAS</span>
+                        <span style="font-weight: 700; font-size: 0.9rem; color:#e2e8f0;"><i class="fa-solid fa-chart-pie" style="color:var(--primary); margin-right:8px;"></i> Campaign ROAS</span>
                         <span style="background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 2px 8px; border-radius: 20px; font-size: 0.75rem; font-weight:700;">+4.8x</span>
                     </div>
                     <div style="height: 6px; background: rgba(0,0,0,0.05); border-radius: 10px; overflow:hidden; margin-bottom: 1rem;">
                         <div style="width: 82%; height: 100%; background: var(--gradient-primary);"></div>
                     </div>
-                    <p style="font-size:0.78rem; color:var(--text-muted); margin:0;">Active budget allocation: 94% optimized</p>
+                    <p style="font-size:0.78rem; color:#94a3b8; margin:0;">Active budget allocation: 94% optimized</p>
                 </div>
 
                 <!-- Secondary widget -->
@@ -214,14 +228,14 @@
                             <i class="fa-solid fa-bolt"></i>
                         </div>
                         <div>
-                            <h4 style="font-size:0.85rem; margin:0;">32.8k</h4>
-                            <p style="font-size:0.7rem; color:var(--text-muted); margin:0;">Monthly Hits</p>
+                            <h4 style="font-size:0.85rem; margin:0; color:#e2e8f0;">32.8k</h4>
+                            <p style="font-size:0.7rem; color:#94a3b8; margin:0;">Monthly Hits</p>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <p style="font-size: 0.82rem; color: var(--text-muted);">&copy; 2026 NexusDigital Agency. Minimal Luxury Suite.</p>
+            <p style="font-size: 0.82rem; color: #64748b;">&copy; 2026 NexusDigital Agency. Minimal Luxury Suite.</p>
         </div>
 
         <!-- Form Side -->
