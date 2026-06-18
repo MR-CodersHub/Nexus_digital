@@ -27,7 +27,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    window.addEventListener('scroll', setActiveLink);
+    let scrollTicking = false;
+    window.addEventListener('scroll', () => {
+        if (!scrollTicking) {
+            requestAnimationFrame(() => { setActiveLink(); scrollTicking = false; });
+            scrollTicking = true;
+        }
+    }, { passive: true });
 
 
     /* =========================================

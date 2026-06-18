@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -6,17 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Meet the Team | NexusDigital</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <meta name="description"
-        content="Meet the high-performing dynamic digital marketing experts and leaders driving success at NexusDigital.">
-    <!-- Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <!-- FontAwesome -->
+    <!-- Performance: Resource Hints -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Performance: Critical CSS preload -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="css/components.css" as="style">
+
+    <!-- Performance: Non-blocking Google Fonts -->
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+    </noscript>
+
+    <!-- FontAwesome (synchronous - used for visible header icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS -->
+
+    <!-- Local CSS (render-critical) -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
+
+    <!-- Performance: Theme + Direction (prevents FOUC/FOT) -->
+    <script>!function(){try{var t=localStorage.getItem('ndTheme')||'dark';document.documentElement.setAttribute('data-theme',t);var d=localStorage.getItem('ndDir')||'ltr';document.documentElement.setAttribute('dir',d)}catch(e){document.documentElement.setAttribute('data-theme','dark')}}();</script>
+    <meta name="description"
+        content="Meet the high-performing dynamic digital marketing experts and leaders driving success at NexusDigital.">
     <!-- Modern Redesign Styles: Team Page -->
     <style>
         /* ── Team Grid & Cards Redesign ── */
@@ -338,17 +356,6 @@
             }
         }
     </style>
-    <!-- Theme & Direction Switcher Flicker Fix -->
-    <script>
-        (function () {
-            const saved = localStorage.getItem('ndTheme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-
-            const savedDir = localStorage.getItem('ndDir') || 'ltr';
-
-            document.documentElement.setAttribute('dir', savedDir);
-        })();
-    </script>
 </head>
 
 <body class="dark-theme">
@@ -379,6 +386,13 @@
                     <li><a href="team.html">Team</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-trigger">Dashboard <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="user-dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
                 </ul>
                 <!-- Mobile-only CTA inside nav panel -->
                 <a href="contact.html" class="header-cta mobile-nav-cta" style="display:none">
@@ -387,40 +401,21 @@
             </nav>
 
             <!-- Right Actions -->
-            <div class="header-actions">
-                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-sun"></i>
-                </button>
-
-                <!-- Profile / Account Button -->
-                <div class="profile-dropdown-wrapper">
-                    <button id="profile-toggle" class="profile-btn" aria-label="Account Settings">
-                        <i class="fa-regular fa-user"></i>
-                    </button>
-                    <div class="profile-dropdown-menu" id="profileDropdown">
-                        <!-- Premium Dual-Button Section -->
-                        <div class="dropdown-auth-section">
-                            <a href="login.html" class="auth-btn login-btn">Login</a>
-                            <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
-                        </div>
-
-                        <!-- Dashboard Menu Items -->
-                        <div class="dropdown-menu-divider"></div>
-                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
-                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
-                    </div>
-                </div>
-
-                <a href="contact.html" class="header-cta d-none-mobile">Get Started <i
-                        class="fa-solid fa-arrow-right"></i></a>
-                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
-            </div>
-        </div>
-    </header>
+                  <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+      </div>
+      <a href="login.html" class="header-login-btn d-none-mobile" aria-label="Login to NexusDigital">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
 
     <!-- Page Banner -->
     <section class="page-banner">
@@ -454,7 +449,7 @@
                 <!-- David Miller -->
                 <div class="team-card glass-card">
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="David Miller">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -471,7 +466,7 @@
                 <!-- Sarah Johnson -->
                 <div class="team-card glass-card">
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Sarah Johnson">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -488,7 +483,7 @@
                 <!-- Michael Chen -->
                 <div class="team-card glass-card">
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Michael Chen">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -505,7 +500,7 @@
                 <!-- Emily Davis -->
                 <div class="team-card glass-card">
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Emily Davis">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -522,7 +517,7 @@
                 <!-- Jessica Taylor -->
                 <div class="team-card glass-card">
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Jessica Taylor">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -539,7 +534,7 @@
                 <!-- Robert Thompson -->
                 <div class="team-card glass-card">
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Robert Thompson">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -556,7 +551,7 @@
                 <!-- Ashley Martinez -->
                 <div class="team-card glass-card">
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Ashley Martinez">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -573,7 +568,7 @@
                 <!-- James Anderson -->
                 <div class="team-card glass-card">
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="James Anderson">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -590,7 +585,7 @@
                 <!-- Olivia Reed -->
                 <div class="team-card glass-card">
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Olivia Reed">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -743,7 +738,7 @@
     <a href="#" class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></a>
 
     <!-- Scripts -->
-    <script src="js/common.js"></script>
+    <script src="js/common.js" defer></script>
 </body>
 
 </html>

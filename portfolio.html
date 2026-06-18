@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -6,17 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | NexusDigital</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <meta name="description"
-        content="Browse through NexusDigital's latest work, e-commerce, web development, and digital marketing case studies.">
-    <!-- Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <!-- FontAwesome -->
+    <!-- Performance: Resource Hints -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Performance: Critical CSS preload -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="css/components.css" as="style">
+
+    <!-- Performance: Non-blocking Google Fonts -->
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+    </noscript>
+
+    <!-- FontAwesome (synchronous - used for visible header icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS -->
+
+    <!-- Local CSS (render-critical) -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
+
+    <!-- Performance: Theme + Direction (prevents FOUC/FOT) -->
+    <script>!function(){try{var t=localStorage.getItem('ndTheme')||'dark';document.documentElement.setAttribute('data-theme',t);var d=localStorage.getItem('ndDir')||'ltr';document.documentElement.setAttribute('dir',d)}catch(e){document.documentElement.setAttribute('data-theme','dark')}}();</script>
+    <meta name="description"
+        content="Browse through NexusDigital's latest work, e-commerce, web development, and digital marketing case studies.">
     <!-- Light Mode Fixes: Portfolio Page -->
     <!-- Modern Redesign Styles: Portfolio Page -->
     <style>
@@ -338,17 +356,6 @@
             }
         }
     </style>
-    <!-- Theme & Direction Switcher Flicker Fix -->
-    <script>
-        (function() {
-            const saved = localStorage.getItem('ndTheme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-
-            const savedDir = localStorage.getItem('ndDir') || 'ltr';
-
-            document.documentElement.setAttribute('dir', savedDir);
-        })();
-    </script>
 </head>
 
 <body class="dark-theme">
@@ -379,6 +386,13 @@
                     <li><a href="team.html">Team</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-trigger">Dashboard <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="user-dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
                 </ul>
                 <!-- Mobile-only CTA inside nav panel -->
                 <a href="contact.html" class="header-cta mobile-nav-cta" style="display:none">
@@ -387,40 +401,21 @@
             </nav>
 
             <!-- Right Actions -->
-            <div class="header-actions">
-                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-sun"></i>
-                </button>
-
-                <!-- Profile / Account Button -->
-                <div class="profile-dropdown-wrapper">
-                    <button id="profile-toggle" class="profile-btn" aria-label="Account Settings">
-                        <i class="fa-regular fa-user"></i>
-                    </button>
-                    <div class="profile-dropdown-menu" id="profileDropdown">
-                        <!-- Premium Dual-Button Section -->
-                        <div class="dropdown-auth-section">
-                            <a href="login.html" class="auth-btn login-btn">Login</a>
-                            <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
-                        </div>
-
-                        <!-- Dashboard Menu Items -->
-                        <div class="dropdown-menu-divider"></div>
-                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
-                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
-                    </div>
-                </div>
-
-                <a href="contact.html" class="header-cta d-none-mobile">Get Started <i
-                        class="fa-solid fa-arrow-right"></i></a>
-                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
-            </div>
-        </div>
-    </header>
+                  <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+      </div>
+      <a href="login.html" class="header-login-btn d-none-mobile" aria-label="Login to NexusDigital">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
 
     <!-- Page Banner -->
     <section class="page-banner">
@@ -461,7 +456,7 @@
                 <!-- Project 1 -->
                 <div class="portfolio-item glass-card mix web" data-category="web">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="FinTech Product Launch">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="FinTech Product Launch">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
@@ -475,7 +470,7 @@
                 <!-- Project 2 -->
                 <div class="portfolio-item glass-card mix marketing" data-category="marketing">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Retail Growth Campaign">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Retail Growth Campaign">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
@@ -489,7 +484,7 @@
                 <!-- Project 3 -->
                 <div class="portfolio-item glass-card mix branding" data-category="branding">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80" alt="Wellness Brand Refresh">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=800&q=80" alt="Wellness Brand Refresh">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
@@ -503,7 +498,7 @@
                 <!-- Project 4 -->
                 <div class="portfolio-item glass-card mix web" data-category="web">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80" alt="SaaS Analytics Dashboard">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80" alt="SaaS Analytics Dashboard">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
@@ -517,7 +512,7 @@
                 <!-- Project 5 -->
                 <div class="portfolio-item glass-card mix marketing" data-category="marketing">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="Lead Magnet Series">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=800&q=80" alt="Lead Magnet Series">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
@@ -531,7 +526,7 @@
                 <!-- Project 6 -->
                 <div class="portfolio-item glass-card mix branding" data-category="branding">
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=800&q=80" alt="Hospitality Identity System">
+                        <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=800&q=80" alt="Hospitality Identity System">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
                         </div>
@@ -648,6 +643,6 @@
     <a href="#" class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></a>
 
     <!-- Scripts -->
-    <script src="js/common.js"></script>
+    <script src="js/common.js" defer></script>
 </body>
 </html>

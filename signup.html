@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -6,14 +6,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign Up | NexusDigital</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <meta name="description" content="Join NexusDigital and experience next-gen analytical campaigns.">
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
+    <!-- Performance: Resource Hints -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Performance: Critical CSS preload -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="css/components.css" as="style">
+
+    <!-- Performance: Non-blocking Google Fonts -->
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+    </noscript>
+
+    <!-- FontAwesome (synchronous - used for visible header icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS -->
+
+    <!-- Local CSS (render-critical) -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
+
+    <!-- Performance: Theme + Direction (prevents FOUC/FOT) -->
+    <script>!function(){try{var t=localStorage.getItem('ndTheme')||'dark';document.documentElement.setAttribute('data-theme',t);var d=localStorage.getItem('ndDir')||'ltr';document.documentElement.setAttribute('dir',d)}catch(e){document.documentElement.setAttribute('data-theme','dark')}}();</script>
+    <meta name="description" content="Join NexusDigital and experience next-gen analytical campaigns.">
     <style>
         .auth-container {
             min-height: 100vh;
@@ -162,17 +182,6 @@
             }
         }
     </style>
-    <!-- Theme & Direction Switcher Flicker Fix -->
-    <script>
-        (function() {
-            const saved = localStorage.getItem('ndTheme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-
-            const savedDir = localStorage.getItem('ndDir') || 'ltr';
-
-            document.documentElement.setAttribute('dir', savedDir);
-        })();
-    </script>
 </head>
 
 <body class="light-theme">
@@ -310,7 +319,7 @@
             </div>
         </div>
     </div>
-    <script src="js/common.js"></script>
+    <script src="js/common.js" defer></script>
 </body>
 
 </html>

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -272,7 +272,7 @@
                     <!-- Profile / Account Dropdown -->
                     <div class="profile-dropdown-wrapper">
                         <button class="profile-btn" id="dashProfileToggle" style="padding:0; overflow:hidden;" aria-label="Account Settings">
-                            <img id="dashAvatarImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Profile" style="width:100%; height:100%; object-fit:cover;">
+                            <img loading="lazy" decoding="async" id="dashAvatarImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Profile" style="width:100%; height:100%; object-fit:cover;">
                         </button>
                         <div class="profile-dropdown-menu" id="dashProfileDropdown">
                             <div style="padding: 4px 8px 12px 8px; text-align: left;">
@@ -421,7 +421,7 @@
 
                         <div class="glass-card" style="padding:2rem; text-align:center;">
                             <span class="badge" style="margin-bottom:1rem;">Your Lead Manager</span>
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Squad Manager" style="width:70px; height:70px; border-radius:50%; object-fit:cover; margin:0 auto 1rem; border:3px solid var(--primary-glow);">
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Squad Manager" style="width:70px; height:70px; border-radius:50%; object-fit:cover; margin:0 auto 1rem; border:3px solid var(--primary-glow);">
                             <h4 style="margin:0; font-size:0.98rem;">Sarah Jenkins</h4>
                             <p style="font-size:0.75rem; color:var(--text-muted); margin:0.2rem 0 1rem;">Senior SEO Specialist</p>
                             <button class="btn btn-outline" onclick="document.querySelector('[data-section=support]').click();" style="padding: 8px 16px; font-size: 0.8rem; border-radius: 10px; width:100%;"><i class="fa-regular fa-comment"></i> Direct Messaging</button>
@@ -850,8 +850,8 @@
     </div>
     
     <!-- Scripts -->
-    <script src="js/dashboard.js"></script>
-    <script src="js/common.js"></script>
+    <script src="js/dashboard.js" defer></script>
+    <script src="js/common.js" defer></script>
 
     <!-- Dashboard Profile Dropdown & Dynamic Welcome Script -->
     <script>

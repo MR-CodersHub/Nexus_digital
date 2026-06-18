@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -6,17 +6,35 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Understanding Core Web Vitals | NexusDigital Insights</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <meta name="description"
-        content="Dive into our technical breakdown of Core Web Vitals (LCP, CLS, INP) and learn how site speed influences your organic keyword conversions.">
-    <!-- Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <!-- FontAwesome -->
+    <!-- Performance: Resource Hints -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Performance: Critical CSS preload -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="css/components.css" as="style">
+
+    <!-- Performance: Non-blocking Google Fonts -->
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+    <noscript>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+    </noscript>
+
+    <!-- FontAwesome (synchronous - used for visible header icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS -->
+
+    <!-- Local CSS (render-critical) -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
+
+    <!-- Performance: Theme + Direction (prevents FOUC/FOT) -->
+    <script>!function(){try{var t=localStorage.getItem('ndTheme')||'dark';document.documentElement.setAttribute('data-theme',t);var d=localStorage.getItem('ndDir')||'ltr';document.documentElement.setAttribute('dir',d)}catch(e){document.documentElement.setAttribute('data-theme','dark')}}();</script>
+    <meta name="description"
+        content="Dive into our technical breakdown of Core Web Vitals (LCP, CLS, INP) and learn how site speed influences your organic keyword conversions.">
     <!-- Custom styling for rich article presentation -->
     <style>
         .article-hero {
@@ -212,17 +230,6 @@
             color: #475569 !important;
         }
     </style>
-    <!-- Theme & Direction Switcher Flicker Fix -->
-    <script>
-        (function() {
-            const saved = localStorage.getItem('ndTheme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-
-            const savedDir = localStorage.getItem('ndDir') || 'ltr';
-
-            document.documentElement.setAttribute('dir', savedDir);
-        })();
-    </script>
 </head>
 
 <body class="dark-theme">
@@ -253,6 +260,13 @@
                     <li><a href="team.html">Team</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-trigger">Dashboard <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="user-dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
                 </ul>
                 <!-- Mobile-only CTA inside nav panel -->
                 <a href="contact.html" class="header-cta mobile-nav-cta" style="display:none">
@@ -261,39 +275,21 @@
             </nav>
 
             <!-- Right Actions -->
-            <div class="header-actions">
-                <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
-                    <i class="fa-solid fa-sun"></i>
-                </button>
-
-                <!-- Profile / Account Button -->
-                <div class="profile-dropdown-wrapper">
-                    <button id="profile-toggle" class="profile-btn" aria-label="Account Settings">
-                        <i class="fa-regular fa-user"></i>
-                    </button>
-                    <div class="profile-dropdown-menu" id="profileDropdown">
-                        <div class="dropdown-auth-section">
-                            <a href="login.html" class="auth-btn login-btn">Login</a>
-                            <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
-                        </div>
-
-                        <!-- Dashboard Menu Items -->
-                        <div class="dropdown-menu-divider"></div>
-                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
-                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
-                    </div>
-                </div>
-
-                <a href="contact.html" class="header-cta d-none-mobile">Get Started <i
-                        class="fa-solid fa-arrow-right"></i></a>
-                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
-            </div>
-        </div>
-    </header>
+                  <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+          <i class="fa-solid fa-sun"></i>
+        </button>
+      </div>
+      <a href="login.html" class="header-login-btn d-none-mobile" aria-label="Login to NexusDigital">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+        <span class="bar"></span>
+        <span class="bar"></span>
+        <span class="bar"></span>
+      </button>
+    </div>
+  </header>
 
     <!-- Main Content -->
     <article class="article-hero">
@@ -311,7 +307,7 @@
 
             <div class="article-meta-row">
                 <div class="article-meta-item">
-                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Author">
+                    <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Author">
                     <span>By <strong>Julian Vance</strong></span>
                 </div>
                 <div class="article-meta-item">
@@ -330,7 +326,7 @@
 
             <!-- Featured Image -->
             <div class="featured-img-container">
-                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Core Web Vitals">
+                <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Core Web Vitals">
             </div>
 
             <!-- Page Grid Layout -->
@@ -436,21 +432,21 @@
                     <div class="sidebar-widget">
                         <h4>Recent Posts</h4>
                         <div class="recent-post">
-                            <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="SEO Post">
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="SEO Post">
                             <div class="recent-post-info">
                                 <h5><a href="blog-seo-guide.html">The Ultimate Guide to SEO in 2026</a></h5>
                                 <span>May 15, 2026</span>
                             </div>
                         </div>
                         <div class="recent-post">
-                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Viral Campaign">
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Viral Campaign">
                             <div class="recent-post-info">
                                 <h5><a href="blog-viral-marketing.html">Building a Viral Campaign</a></h5>
                                 <span>May 10, 2026</span>
                             </div>
                         </div>
                         <div class="recent-post">
-                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Core Web Vitals">
+                            <img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" alt="Core Web Vitals">
                             <div class="recent-post-info">
                                 <h5><a href="blog-web-vitals.html">Understanding Core Web Vitals</a></h5>
                                 <span>May 05, 2026</span>
@@ -530,7 +526,7 @@
     <a href="#" class="back-to-top" id="backToTop"><i class="fa-solid fa-arrow-up"></i></a>
 
     <!-- Scripts -->
-    <script src="js/common.js"></script>
+    <script src="js/common.js" defer></script>
     <style>
         @media (max-width:992px) {
             .blog-layout-grid {

@@ -6,26 +6,37 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NexusDigital | Premium Marketing Agency</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <!-- Fonts -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
-        rel="stylesheet">
-    <!-- FontAwesome -->
+    <!-- Performance: Resource Hints -->
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
+    <link rel="dns-prefetch" href="//cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Performance: Critical CSS preload -->
+    <link rel="preload" href="css/style.css" as="style">
+    <link rel="preload" href="css/components.css" as="style">
+    <!-- Leaflet Map CSS (non-blocking) -->
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"></noscript>
+
+    <!-- Performance: Non-blocking Google Fonts -->
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+    <noscript>
+        <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap">
+    </noscript>
+
+    <!-- FontAwesome (synchronous - used for visible header icons) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- CSS -->
+
+    <!-- Local CSS (render-critical) -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/components.css">
-    <!-- Theme & Direction Switcher Flicker Fix -->
-    <script>
-        (function () {
-            const saved = localStorage.getItem('ndTheme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
 
-            const savedDir = localStorage.getItem('ndDir') || 'ltr';
-
-            document.documentElement.setAttribute('dir', savedDir);
-        })();
-    </script>
+    <!-- Performance: Theme + Direction (prevents FOUC/FOT) -->
+    <script>!function () { try { var t = localStorage.getItem('ndTheme') || 'dark'; document.documentElement.setAttribute('data-theme', t); var d = localStorage.getItem('ndDir') || 'ltr'; document.documentElement.setAttribute('dir', d) } catch (e) { document.documentElement.setAttribute('data-theme', 'dark') } }();</script>
 </head>
 
 <body class="dark-theme">
@@ -56,6 +67,13 @@
                     <li><a href="team.html">Team</a></li>
                     <li><a href="blog.html">Blog</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li class="nav-dropdown">
+                        <a href="#" class="dropdown-trigger">Dashboard <i class="fa-solid fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="user-dashboard.html">User Dashboard</a></li>
+                            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+                        </ul>
+                    </li>
                 </ul>
                 <!-- Mobile-only CTA inside nav panel -->
                 <a href="contact.html" class="header-cta mobile-nav-cta" style="display:none">
@@ -69,33 +87,18 @@
                     <i class="fa-solid fa-sun"></i>
                 </button>
 
-                <!-- Profile / Account Button -->
-                <div class="profile-dropdown-wrapper">
-                    <button id="profile-toggle" class="profile-btn" aria-label="Account Settings">
-                        <i class="fa-regular fa-user"></i>
-                    </button>
-                    <div class="profile-dropdown-menu" id="profileDropdown">
-                        <!-- Premium Dual-Button Section -->
-                        <div class="dropdown-auth-section">
-                            <a href="login.html" class="auth-btn login-btn">Login</a>
-                            <a href="signup.html" class="auth-btn signup-btn">Sign Up</a>
-                        </div>
 
-                        <!-- Dashboard Menu Items -->
-                        <div class="dropdown-menu-divider"></div>
-                        <a href="user-dashboard.html" class="dropdown-item">User Dashboard</a>
-                        <a href="admin-dashboard.html" class="dropdown-item">Admin Dashboard</a>
-                    </div>
-                </div>
-
-                <a href="contact.html" class="header-cta d-none-mobile">Get Started <i
-                        class="fa-solid fa-arrow-right"></i></a>
-                <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                    <span class="bar"></span>
-                </button>
             </div>
+            <a href="login.html" class="header-login-btn d-none-mobile" aria-label="Login to NexusDigital">
+                <i class="fa-solid fa-right-to-bracket"></i> Login
+            </a>
+
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
         </div>
     </header>
 
@@ -152,7 +155,8 @@
     <section id="about" class="about section">
         <div class="container about-container">
             <div class="about-image" data-scroll>
-                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                <img loading="lazy" decoding="async"
+                    src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
                     alt="About Us">
                 <div class="experience-badge glass-card glowing-border">
                     <h3>10+</h3>
@@ -318,7 +322,8 @@
                         <span>+48% Growth</span>
                     </div>
                 </div>
-                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                <img loading="lazy" decoding="async"
+                    src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
                     alt="Analytics Dashboard">
             </div>
         </div>
@@ -342,7 +347,8 @@
             <div class="portfolio-grid">
                 <div class="portfolio-item glass-card mix web" data-category="web" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=800&q=80"
                             alt="AI Commerce Experience">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
@@ -356,7 +362,8 @@
                 </div>
                 <div class="portfolio-item glass-card mix marketing" data-category="marketing" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80"
                             alt="B2B Content Launch">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
@@ -370,7 +377,8 @@
                 </div>
                 <div class="portfolio-item glass-card mix branding" data-category="branding" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
                             alt="Luxury Brand System">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
@@ -384,7 +392,8 @@
                 </div>
                 <div class="portfolio-item glass-card mix web" data-category="web" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80"
                             alt="Conversion-Focused Platform">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
@@ -398,7 +407,8 @@
                 </div>
                 <div class="portfolio-item glass-card mix marketing" data-category="marketing" data-scroll>
                     <div class="portfolio-img">
-                        <img src="images/social-growth-sprint.png" alt="Social Growth Sprint">
+                        <img loading="lazy" decoding="async" src="images/social-growth-sprint.png"
+                            alt="Social Growth Sprint">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
                                     class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -411,7 +421,8 @@
                 </div>
                 <div class="portfolio-item glass-card mix branding" data-category="branding" data-scroll>
                     <div class="portfolio-img">
-                        <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=800&q=80"
                             alt="Visual Identity Refresh">
                         <div class="portfolio-overlay">
                             <a href="#" class="portfolio-link"><i
@@ -438,7 +449,8 @@
             <div class="team-grid">
                 <div class="team-card glass-card" data-scroll>
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Team Member">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -453,7 +465,8 @@
                 </div>
                 <div class="team-card glass-card" data-scroll>
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Team Member">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -468,7 +481,8 @@
                 </div>
                 <div class="team-card glass-card" data-scroll>
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Team Member">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -483,7 +497,8 @@
                 </div>
                 <div class="team-card glass-card" data-scroll>
                     <div class="team-img">
-                        <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=500&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=500&h=500&q=80"
                             alt="Team Member">
                         <div class="team-socials">
                             <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -516,7 +531,8 @@
                             organic traffic increased by 200% within the first 6 months. Highly recommended for any
                             business looking to scale!"</p>
                         <div class="client-info">
-                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&h=150&q=80"
+                            <img loading="lazy" decoding="async"
+                                src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=150&h=150&q=80"
                                 alt="Client">
                             <div>
                                 <h4>James Wilson</h4>
@@ -530,7 +546,8 @@
                             new website they built for us is stunning, fast, and converts incredibly well. They
                             understood our vision perfectly."</p>
                         <div class="client-info">
-                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&h=150&q=80"
+                            <img loading="lazy" decoding="async"
+                                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&h=150&q=80"
                                 alt="Client">
                             <div>
                                 <h4>Laura Martinez</h4>
@@ -544,7 +561,8 @@
                             The transparent reporting and clear communication make them a perfect partner for our
                             ongoing digital strategy."</p>
                         <div class="client-info">
-                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150&q=80"
+                            <img loading="lazy" decoding="async"
+                                src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150&q=80"
                                 alt="Client">
                             <div>
                                 <h4>Robert Taylor</h4>
@@ -697,7 +715,8 @@
             <div class="blog-grid">
                 <article class="blog-card glass-card" data-scroll>
                     <div class="blog-img">
-                        <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                             alt="Blog 1">
                         <span class="blog-tag">SEO Strategy</span>
                     </div>
@@ -715,7 +734,8 @@
                 </article>
                 <article class="blog-card glass-card" data-scroll>
                     <div class="blog-img">
-                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                             alt="Blog 2">
                         <span class="blog-tag">Social Media</span>
                     </div>
@@ -733,7 +753,8 @@
                 </article>
                 <article class="blog-card glass-card" data-scroll>
                     <div class="blog-img">
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        <img loading="lazy" decoding="async"
+                            src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
                             alt="Blog 3">
                         <span class="blog-tag">Analytics</span>
                     </div>
@@ -822,10 +843,12 @@
 
         <!-- Map Overlay Area (visual representation) -->
         <div class="map-area" data-scroll>
-            <div class="map-placeholder">
-                <i class="fa-solid fa-map-location-dot"></i>
-                <p>Interactive Map Area</p>
+            <div class="map-nav-controls">
+                <button class="map-control-btn active" data-loc="nyc">New York</button>
+                <button class="map-control-btn" data-loc="london">London</button>
+                <button class="map-control-btn" data-loc="sg">Singapore</button>
             </div>
+            <div id="map" class="map-container"></div>
         </div>
     </section>
 
@@ -891,8 +914,9 @@
     </a>
 
     <!-- Scripts -->
-    <script src="js/script.js"></script>
-    <script src="js/common.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+    <script src="js/script.js" defer></script>
+    <script src="js/common.js" defer></script>
 </body>
 
 </html>

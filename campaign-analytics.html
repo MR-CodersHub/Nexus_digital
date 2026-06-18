@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -186,7 +186,7 @@
                     <!-- Profile / Account Dropdown -->
                     <div class="profile-dropdown-wrapper">
                         <button class="profile-btn" id="dashProfileToggle" style="padding:0; overflow:hidden;" aria-label="Account Settings">
-                            <img id="dashAvatarImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Profile" style="width:100%; height:100%; object-fit:cover;">
+                            <img loading="lazy" decoding="async" id="dashAvatarImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" alt="Profile" style="width:100%; height:100%; object-fit:cover;">
                         </button>
                         <div class="profile-dropdown-menu" id="dashProfileDropdown">
                             <div style="padding: 4px 8px 12px 8px; text-align: left;">
@@ -351,7 +351,7 @@
         });
     </script>
 
-    <script src="js/common.js"></script>
+    <script src="js/common.js" defer></script>
 </body>
 
 </html>

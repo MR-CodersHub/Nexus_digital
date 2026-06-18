@@ -66,8 +66,15 @@ function initDropdowns() {
 function initStickyHeader() {
     const header = document.querySelector('.header');
     if (!header) return;
+    let ticking = false;
     const onScroll = () => {
-        header.classList.toggle('sticky', window.scrollY > 80);
+        if (!ticking) {
+            requestAnimationFrame(() => {
+                header.classList.toggle('sticky', window.scrollY > 80);
+                ticking = false;
+            });
+            ticking = true;
+        }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
 }
@@ -115,26 +122,16 @@ function initHamburger() {
     document.querySelectorAll('.mobile-nav-cta').forEach(b => b.addEventListener('click', closeNav));
 }
 
-/* ── 4. Force fresh CSS on startup ── */
-function refreshSharedStylesheets() {
-    const version = Date.now();
-    document.querySelectorAll('link[rel="stylesheet"]').forEach(link => {
-        const href = link.getAttribute('href');
-        if (!href) return;
-        if (href.includes('css/style.css') || href.includes('css/components.css')) {
-            const url = new URL(href, window.location.href);
-            url.searchParams.set('v', String(version));
-            link.href = url.toString();
-        }
-    });
-}
+/* ── 4. [Removed] refreshSharedStylesheets — was defeating HTTP caching on every load. CSS versioning is now handled by cache headers. ── */
+function refreshSharedStylesheets() { /* no-op: preserved for call-site compatibility */ }
+
 /* ── 5. Dark / Light Mode ── */
 
 function initTheme() {
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
 
-    // Inject the futuristic animated toggle capsule structure
+    // Build the futuristic animated toggle capsule
     btn.className = 'theme-toggle-capsule';
     btn.innerHTML = `
         <div class="toggle-track">
@@ -145,16 +142,14 @@ function initTheme() {
         </div>
     `;
 
-    const saved = safeGet('ndTheme') || 'dark';
-    document.documentElement.setAttribute('data-theme', saved);
+    // NOTE: data-theme is already set by the inline script in <head> before
+    // any CSS loads. We do NOT re-apply it here to avoid a style flash.
 
     btn.addEventListener('click', () => {
         const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-
         document.documentElement.setAttribute('data-theme', newTheme);
         safeSet('ndTheme', newTheme);
-
         window.dispatchEvent(new Event('themechange'));
     });
 }
@@ -177,8 +172,16 @@ function initScrollReveal() {
 function initBackToTop() {
     const btn = document.getElementById('backToTop');
     if (!btn) return;
-    window.addEventListener('scroll', () =>
-        btn.classList.toggle('active', window.scrollY > 400), { passive: true });
+    let bttTicking = false;
+    window.addEventListener('scroll', () => {
+        if (!bttTicking) {
+            requestAnimationFrame(() => {
+                btn.classList.toggle('active', window.scrollY > 400);
+                bttTicking = false;
+            });
+            bttTicking = true;
+        }
+    }, { passive: true });
     btn.addEventListener('click', e => {
         e.preventDefault();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -331,16 +334,19 @@ function initLoader() {
     if (!loader) return;
 
     const hideLoader = () => {
+        // Small delay so the loader doesn't flash on fast connections
+        const delay = performance.now() < 300 ? 100 : 0;
         setTimeout(() => {
-            loader.style.opacity = '0';
-            setTimeout(() => loader.style.display = 'none', 500);
-        }, 500);
+            loader.classList.add('loader--hidden');
+            // Remove from DOM after transition completes
+            setTimeout(() => { loader.style.display = 'none'; }, 300);
+        }, delay);
     };
 
     if (document.readyState === 'complete') {
         hideLoader();
     } else {
-        window.addEventListener('load', hideLoader);
+        window.addEventListener('load', hideLoader, { once: true });
     }
 }
 
@@ -359,21 +365,10 @@ function initNewsletter() {
     });
 }
 
-/* ── 15. Inject shared CSS animation keyframe ── */
-(function injectKf() {
-    const s = document.createElement('style');
-    s.textContent = `
-        @keyframes fadeInUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
-        [data-reveal] { opacity:0; transform:translateY(28px); transition:all .7s cubic-bezier(.5,0,0,1); }
-        [data-reveal].revealed { opacity:1; transform:translateY(0); }
-        [data-reveal][data-delay="1"] { transition-delay:.1s; }
-        [data-reveal][data-delay="2"] { transition-delay:.2s; }
-        [data-reveal][data-delay="3"] { transition-delay:.3s; }
-        [data-reveal][data-delay="4"] { transition-delay:.4s; }
-        [data-reveal][data-delay="5"] { transition-delay:.5s; }
-    `;
-    document.head.appendChild(s);
-})();
+/* ── 15. [Moved to CSS] Scroll-reveal keyframes & [data-reveal] transitions are now
+   defined in style.css to avoid a runtime style-inject flash. This IIFE is kept as
+   a no-op for safety in case any external code references it. ── */
+(function injectKf() { /* no-op: styles moved to style.css */ })();
 
 /* ── 4.5. Profile / Account Dropdown Toggle ── */
 function initProfileDropdown() {
@@ -570,8 +565,6 @@ function initMobileAccountSection() {
             <a href="login.html" class="dropdown-item"><i class="fa-solid fa-right-to-bracket"></i> Login</a>
             <a href="signup.html" class="dropdown-item"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
             <div class="dropdown-menu-divider" style="margin: 8px 0; height: 1px; background: rgba(255,255,255,0.08);"></div>
-            <a href="user-dashboard.html" class="dropdown-item"><i class="fa-solid fa-gauge"></i> User Dashboard</a>
-            <a href="admin-dashboard.html" class="dropdown-item"><i class="fa-solid fa-user-shield"></i> Admin Dashboard</a>
             <a href="settings.html" class="dropdown-item"><i class="fa-solid fa-gear"></i> Account Settings</a>
             <a href="login.html" class="dropdown-item" style="color: #ef4444;"><i class="fa-solid fa-arrow-right-from-bracket"></i> Logout</a>
         </div>
@@ -695,9 +688,117 @@ function initForgotPassword() {
     });
 }
 
+/* ── 16. Graceful Image Loading Fallback ── */
+(function initImageFallback() {
+    window.addEventListener('error', function (e) {
+        if (e.target && e.target.tagName === 'IMG') {
+            if (!e.target.dataset.fallbackApplied) {
+                e.target.dataset.fallbackApplied = 'true';
+                e.target.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="%231e293b"/><stop offset="100%" stop-color="%230f172a"/></linearGradient></defs><rect width="800" height="600" fill="url(%23g)"/><circle cx="400" cy="270" r="60" fill="%237c3aed" opacity="0.15"/><path d="M385 245 L425 270 L385 295 Z" fill="%237c3aed" opacity="0.6"/><text x="400" y="380" font-family="system-ui, -apple-system, sans-serif" font-weight="bold" font-size="22" fill="%2394a3b8" text-anchor="middle">Image Unavailable</text><text x="400" y="415" font-family="system-ui, -apple-system, sans-serif" font-size="15" fill="%2364748b" text-anchor="middle">NexusDigital Premium Services</text></svg>';
+                e.target.classList.add('img-fallback-applied');
+            }
+        }
+    }, true);
+})();
+
+/* ── 17. Premium Interactive Leaflet Map ── */
+function initMap() {
+    const mapContainer = document.getElementById('map');
+    if (!mapContainer || typeof L === 'undefined') return;
+
+    // Office coordinates mapping
+    const offices = {
+        nyc: { coords: [40.7465, -74.0014], title: "New York Headquarters", desc: "123 Digital Avenue, Chelsea, NY 10001" },
+        london: { coords: [51.5246, -0.0802], title: "London Office", desc: "45 Innovation Way, Shoreditch, EC1A 1BB" },
+        sg: { coords: [1.2789, 103.8543], title: "Singapore Hub", desc: "8 Marina Boulevard, Tower 1, 018981" }
+    };
+
+    // Initialize map centered at NYC Headquarters by default
+    const map = L.map('map', {
+        center: offices.nyc.coords,
+        zoom: 14,
+        zoomControl: true,
+        attributionControl: false
+    });
+
+    // Dark & Light Map Tile Providers
+    const darkTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19
+    });
+
+    const lightTiles = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19
+    });
+
+    // Determine current theme
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+    let activeTiles = currentTheme === 'dark' ? darkTiles : lightTiles;
+    activeTiles.addTo(map);
+
+    // Watch for themechange events
+    window.addEventListener('themechange', () => {
+        const theme = document.documentElement.getAttribute('data-theme') || 'dark';
+        map.removeLayer(activeTiles);
+        activeTiles = theme === 'dark' ? darkTiles : lightTiles;
+        activeTiles.addTo(map);
+    });
+
+    // Custom marker icon design
+    const customIcon = L.divIcon({
+        className: 'custom-map-pin',
+        html: `<div class="pin-pulse"></div><div class="pin-core"><i class="fa-solid fa-location-dot"></i></div>`,
+        iconSize: [40, 40],
+        iconAnchor: [20, 40],
+        popupAnchor: [0, -35]
+    });
+
+    // Add markers for all locations
+    const markers = {};
+    Object.keys(offices).forEach(key => {
+        const office = offices[key];
+        const marker = L.marker(office.coords, { icon: customIcon }).addTo(map);
+        marker.bindPopup(`
+            <div class="map-popup-card">
+                <h5>${office.title}</h5>
+                <p>${office.desc}</p>
+                <a href="https://maps.google.com/?q=${encodeURIComponent(office.desc)}" target="_blank" class="popup-directions-btn"><i class="fa-solid fa-directions"></i> Directions</a>
+            </div>
+        `);
+        markers[key] = marker;
+    });
+
+    // Open NYC popup by default
+    markers.nyc.openPopup();
+
+    // Map fly-to controls logic
+    const controls = document.querySelectorAll('.map-control-btn');
+    if (controls.length > 0) {
+        controls.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const locKey = btn.getAttribute('data-loc');
+                if (offices[locKey]) {
+                    controls.forEach(c => c.classList.remove('active'));
+                    btn.classList.add('active');
+                    
+                    // Fly to location smoothly
+                    map.flyTo(offices[locKey].coords, 14, {
+                        animate: true,
+                        duration: 1.5
+                    });
+                    
+                    // Open popup after animation completes
+                    setTimeout(() => {
+                        markers[locKey].openPopup();
+                    }, 1500);
+                }
+            });
+        });
+    }
+}
+
 /* ── Boot All ── */
 document.addEventListener('DOMContentLoaded', () => {
-    refreshSharedStylesheets();
+    // Perf note: refreshSharedStylesheets() is now a no-op — CSS caching is preserved
     initLoader();
     initStickyHeader();
     initHamburger();
@@ -718,5 +819,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initNewsletter();
     initPasswordVisibility();
     initForgotPassword();
+    initMap();
 });
 
